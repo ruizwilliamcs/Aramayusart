@@ -13,15 +13,15 @@ type NosotrosFormData = {
 };
 
 const initialFormData: NosotrosFormData = {
-  title: "Nuestra historia",
-  subtitle: "Tejiendo cultura desde 1990",
+  title: "Nuestra historia: el arte textil que nace en los Andes",
+  subtitle: "ARAMAYUS: el arte de los Andes tejido en cada creación.",
   description:
-    "Prendas artesanales únicas, elaboradas por manos peruanas con técnicas ancestrales transmitidas de generación en generación.",
+    "Somos una pareja de esposos artesanos cusqueños que desde hace más de 20 años convierte fibras naturales de alpaca en piezas que expresan arte, identidad y tradición.",
   mission:
-    "Preservar y revalorar el arte textil andino creando prendas de alta calidad que conecten nuestra herencia cultural con el mundo moderno.",
+    "Transformar la noble fibra de alpaca, nacida en los Andes, en prendas de vestir que integren arte, diseño, identidad y responsabilidad ambiental.",
   vision:
-    "Ser la marca referente a nivel global en moda ética y sostenible inspirada en la cosmovisión andina.",
-  image: "/images/nosotros-hero.jpeg",
+    "Ser una marca internacional referente en moda consciente y diseño artesanal, reconocida por llevar al mundo la nobleza de la fibra de alpaca y la riqueza cultural de los Andes.",
+  image: "/images/brand/manos-tejiendo-alpaca.webp",
 };
 
 export default function NosotrosAdminPage() {

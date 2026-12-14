@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { useCartStore } from '@store/cartStore'
 import { useAuthStore } from '@store/authStore'
+import { formatPrice, getColorLabel } from '@/data/products'
 import { CreditCard, MapPin, Truck, ChevronRight, Loader2 } from 'lucide-react'
 
 export default function CheckoutPage() {
@@ -32,7 +33,7 @@ export default function CheckoutPage() {
     }
   }, [token, router])
 
-  const shippingCost = subtotal >= 200 ? 0 : 15
+  const shippingCost = 0
   const total = Math.max(0, subtotal + shippingCost - discount)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -145,12 +146,13 @@ export default function CheckoutPage() {
                 <MapPin className="w-5 h-5 text-inca-gold" />
                 Dirección de Envío
               </h2>
-              <form className="space-y-4">
+              <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 uppercase tracking-widest mb-1.5">
+                  <label htmlFor="checkout-address" className="block text-xs font-medium text-gray-700 uppercase tracking-widest mb-1.5">
                     Dirección (Calle, Número, Depto) *
                   </label>
                   <input
+                    id="checkout-address"
                     type="text"
                     name="address"
                     value={shippingAddress.address}
@@ -160,12 +162,13 @@ export default function CheckoutPage() {
                     required
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-gray-700 uppercase tracking-widest mb-1.5">
+                    <label htmlFor="checkout-city" className="block text-xs font-medium text-gray-700 uppercase tracking-widest mb-1.5">
                       Ciudad *
                     </label>
                     <input
+                      id="checkout-city"
                       type="text"
                       name="city"
                       value={shippingAddress.city}
@@ -176,10 +179,11 @@ export default function CheckoutPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-gray-700 uppercase tracking-widest mb-1.5">
+                    <label htmlFor="checkout-postal" className="block text-xs font-medium text-gray-700 uppercase tracking-widest mb-1.5">
                       Código Postal
                     </label>
                     <input
+                      id="checkout-postal"
                       type="text"
                       name="postal_code"
                       value={shippingAddress.postal_code}
@@ -189,7 +193,7 @@ export default function CheckoutPage() {
                     />
                   </div>
                 </div>
-              </form>
+              </div>
             </section>
 
             {/* 2. Pago (Simulado) */}
@@ -263,9 +267,9 @@ export default function CheckoutPage() {
                     <div className="flex-1 text-sm">
                       <p className="font-semibold text-andean-black line-clamp-2">{item.product.name}</p>
                       <p className="text-gray-500 text-xs mt-1">
-                        Color: {item.selectedColor} | Talla: {item.selectedSize}
+                        Color: {getColorLabel(item.product, item.selectedColor)} | Talla: {item.selectedSize}
                       </p>
-                      <p className="font-medium text-inca-gold mt-1">S/ {(item.product.price * item.quantity).toFixed(2)}</p>
+                      <p className="font-medium text-inca-gold-dark mt-1">{formatPrice(item.product.price * item.quantity, item.product.currency)}</p>
                     </div>
                   </div>
                 ))}
@@ -274,22 +278,22 @@ export default function CheckoutPage() {
               <div className="border-t border-gray-100 pt-4 space-y-3 text-sm">
                 <div className="flex justify-between text-gray-600">
                   <span>Subtotal</span>
-                  <span>S/ {subtotal.toFixed(2)}</span>
+                  <span>{formatPrice(subtotal, 'USD')}</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-green-600">
                     <span>Descuento ({coupon})</span>
-                    <span>- S/ {discount.toFixed(2)}</span>
+                    <span>- {formatPrice(discount, 'USD')}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-gray-600">
                   <span className="flex items-center gap-1"><Truck className="w-4 h-4" /> Envío</span>
-                  <span>{shippingCost === 0 ? 'Gratis' : `S/ ${shippingCost.toFixed(2)}`}</span>
+                  <span>{shippingCost === 0 ? 'Gratis' : formatPrice(shippingCost, 'USD')}</span>
                 </div>
                 
                 <div className="border-t border-gray-100 pt-3 flex justify-between items-center text-lg font-bold text-andean-black">
                   <span>Total</span>
-                  <span>S/ {total.toFixed(2)}</span>
+                  <span>{formatPrice(total, 'USD')}</span>
                 </div>
               </div>
 

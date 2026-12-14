@@ -27,133 +27,108 @@ export interface CategoryPanel {
 }
 
 export const MAIN_CATEGORIES = [
-  { label: 'Destacados', panelId: 'ropa' },
-  { label: 'Ropa', panelId: 'ropa' },
+  { label: 'Chompas', panelId: 'chompas' },
+  { label: 'Ruanas', panelId: 'ruanas' },
   { label: 'Accesorios', panelId: 'accesorios' },
-  { label: 'Tejidos artesanales', panelId: 'tejidos' },
-  { label: 'Ocasión', panelId: 'ocasion' },
-  { label: 'Colecciones', panelId: 'colecciones' },
+  { label: 'Fibras naturales', panelId: 'tejidos' },
 ]
 
 export const SECONDARY_LINKS = [
-  { label: 'Pedir muestras', href: '/muestras' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Catálogo completo', href: '/catalogo' },
   { label: 'Sobre nosotros', href: '/nosotros' },
+  { label: 'Contacto', href: '/contacto' },
 ]
 
 export const PANELS: CategoryPanel[] = [
   {
-    id: 'ropa',
-    subHeading: 'Compra por producto',
+    id: 'chompas',
+    subHeading: 'Chompas de Alpaca',
     subcategories: [
-      { label: 'Camisas',           href: '/catalogo?category=Camisas',  highlight: true },
-      { label: 'Chompas',           href: '/catalogo?category=Chompas' },
-      { label: 'Ponchos',           href: '/catalogo?category=Ponchos' },
-      { label: 'Pantalones',        href: '/catalogo?category=Pantalones' },
-      { label: 'Vestidos',          href: '/catalogo?category=Vestidos' },
-      { label: 'Faldas',            href: '/catalogo?category=Faldas' },
-      { label: 'Abrigos y chaquetas', href: '/catalogo?category=Abrigos' },
+      { label: 'Ver todas las chompas', href: '/catalogo?category=Chompas', highlight: true },
+      { label: 'Chompa Mod Milano', href: '/producto/chompa-mod-milano' },
     ],
-    lookbook: {
-      image: '/images/lookbook-verano.jpeg',
-      label: 'Lookbook primavera verano 2025',
-    },
-    sectionTitle: 'Diseñalo tú misma',
+    sectionTitle: 'Prenda destacada',
     photos: [
-      { label: 'Camisas',      image: '/images/products/chompa-wari.jpeg', href: '/catalogo?category=Camisas' },
-      { label: 'Blusas',       image: '/images/products/blusa.jpeg',          href: '/catalogo?category=Blusas' },
-      { label: 'Camisas Mao',  image: '/images/products/camisa-mao.jpeg',     href: '/catalogo?category=CamisasMao' },
-      { label: 'Camisas Lino', image: '/images/products/camisa-lino.jpeg',    href: '/catalogo?category=CamisasLino' },
+      {
+        label: 'Chompa Mod Milano',
+        image: '/images/products/chompa-mod-milano/01-principal.webp',
+        href: '/producto/chompa-mod-milano',
+      },
+      {
+        label: 'Detalle de tejido',
+        image: '/images/products/chompa-mod-milano/06-detalle-tejido.webp',
+        href: '/producto/chompa-mod-milano',
+      },
     ],
-    collectionsTitle: 'Colecciones',
-    collections: [
-      { label: 'Todas las camisas',     href: '/catalogo?collection=todas-camisas' },
-      { label: 'Camisas Business',      href: '/catalogo?collection=business' },
-      { label: 'Camisas Casual',        href: '/catalogo?collection=casual' },
-      { label: 'Blusas imprescindibles',href: '/catalogo?collection=blusas' },
+  },
+  {
+    id: 'ruanas',
+    subHeading: 'Ruanas Jacquard',
+    subcategories: [
+      { label: 'Ver todas las ruanas', href: '/catalogo?category=Ruanas', highlight: true },
+      { label: 'Ruana Mod Luna', href: '/producto/ruana-mod-luna' },
+      { label: 'Ruana Mod Tocapu', href: '/producto/ruana-mod-tocapu' },
+      { label: 'Ruana Mod Tocapu Tierra', href: '/producto/ruana-mod-tocapu-tierra' },
+    ],
+    sectionTitle: 'Colección de Ruanas',
+    photos: [
+      {
+        label: 'Ruana Mod Luna',
+        image: '/images/products/ruana-mod-luna/01-principal.webp',
+        href: '/producto/ruana-mod-luna',
+      },
+      {
+        label: 'Ruana Mod Tocapu',
+        image: '/images/products/ruana-mod-tocapu/01-principal.webp',
+        href: '/producto/ruana-mod-tocapu',
+      },
+      {
+        label: 'Ruana Mod Tocapu Tierra',
+        image: '/images/products/ruana-mod-tocapu-tierra/01-principal.webp',
+        href: '/producto/ruana-mod-tocapu-tierra',
+      },
     ],
   },
   {
     id: 'accesorios',
-    subHeading: 'Compra por tipo',
+    subHeading: 'Accesorios de Invierno',
     subcategories: [
-      { label: 'Bolsos y carteras', href: '/catalogo?category=Bolsos', highlight: true },
-      { label: 'Gorros y chullos', href: '/catalogo?category=Gorros' },
-      { label: 'Bufandas',         href: '/catalogo?category=Bufandas' },
-      { label: 'Guantes',          href: '/catalogo?category=Guantes' },
-      { label: 'Cinturones',       href: '/catalogo?category=Cinturones' },
-      { label: 'Pulseras',         href: '/catalogo?category=Pulseras' },
-      { label: 'Collares',         href: '/catalogo?category=Collares' },
+      { label: 'Ver todos los accesorios', href: '/catalogo?category=Accesorios', highlight: true },
+      { label: 'Gorra Doble Cara', href: '/producto/gorra-doble-cara' },
     ],
-    sectionTitle: 'Destacados',
+    sectionTitle: 'Accesorios en Baby Alpaca',
     photos: [
-      { label: 'Bolsos tejidos', image: '/images/products/bolso1.jpeg',      href: '/catalogo?category=Bolsos' },
-      { label: 'Gorros alpaca',  image: '/images/products/gorro.jpeg',       href: '/catalogo?category=Gorros' },
-      { label: 'Bufandas',       image: '/images/products/Accesorios.jpeg',  href: '/catalogo?category=Bufandas' },
-    ],
-    collectionsTitle: 'Colecciones',
-    collections: [
-      { label: 'Todos los accesorios', href: '/catalogo?category=Accesorios' },
-      { label: 'Colección Inca',       href: '/catalogo?collection=inca' },
-      { label: 'Tejidos Qero',         href: '/catalogo?collection=qero' },
+      {
+        label: 'Gorra Doble Cara',
+        image: '/images/products/gorra-doble-cara/01-principal.webp',
+        href: '/producto/gorra-doble-cara',
+      },
+      {
+        label: 'Combinaciones bicolor',
+        image: '/images/products/gorra-doble-cara/02-turquesa-azul.webp',
+        href: '/producto/gorra-doble-cara',
+      },
     ],
   },
   {
     id: 'tejidos',
-    subHeading: 'Por material',
+    subHeading: 'Por composición real',
     subcategories: [
-      { label: 'Alpaca Baby',   href: '/catalogo?material=AlpacaBaby',  highlight: true },
-      { label: 'Alpaca Royal',  href: '/catalogo?material=AlpacaRoyal' },
-      { label: 'Algodón Pima',  href: '/catalogo?material=AlgodonPima' },
-      { label: 'Lana de oveja', href: '/catalogo?material=LanaOveja' },
-      { label: 'Mezcla premium',href: '/catalogo?material=Mezcla' },
-      { label: 'Lino andino',   href: '/catalogo?material=Lino' },
+      { label: '100% Baby Alpaca', href: '/catalogo?material=100%25%20Baby%20Alpaca', highlight: true },
+      { label: 'Mezcla Alpaca (50%)', href: '/catalogo?material=Mezcla%20Alpaca%20(50%25)' },
     ],
-    sectionTitle: 'Fibras naturales',
+    sectionTitle: 'Origen Andino',
     photos: [
-      { label: 'Alpaca Baby',  image: '/images/tejidos/alpaca.jpeg',  href: '/catalogo?material=AlpacaBaby' },
-      { label: 'Algodón Pima', image: '/images/tejidos/algodon.jpeg', href: '/catalogo?material=AlgodonPima' },
-      { label: 'Lana oveja',   image: '/images/tejidos/lana.jpeg',    href: '/catalogo?material=LanaOveja' },
-    ],
-    collectionsTitle: 'Por peso',
-    collections: [
-      { label: 'Ligero — verano',    href: '/catalogo?peso=Ligero' },
-      { label: 'Medio — todo el año', href: '/catalogo?peso=Medio' },
-      { label: 'Pesado — invierno',  href: '/catalogo?peso=Pesado' },
-    ],
-  },
-  {
-    id: 'ocasion',
-    subHeading: 'Por ocasión',
-    subcategories: [
-      { label: 'Ceremonias',   href: '/catalogo?ocasion=Ceremonias', highlight: true },
-      { label: 'Uso diario',   href: '/catalogo?ocasion=Diario' },
-      { label: 'Viaje',        href: '/catalogo?ocasion=Viaje' },
-      { label: 'Trabajo',      href: '/catalogo?ocasion=Trabajo' },
-      { label: 'Festividades', href: '/catalogo?ocasion=Festividades' },
-    ],
-    sectionTitle: 'Elige tu ocasión',
-    photos: [
-      { label: 'Ceremonias', image: '/images/ocasion/ceremonias.jpeg', href: '/catalogo?ocasion=Ceremonias' },
-      { label: 'Diario',     image: '/images/ocasion/diario.jpeg',     href: '/catalogo?ocasion=Diario' },
-      { label: 'Viaje',      image: '/images/ocasion/viaje.jpeg',      href: '/catalogo?ocasion=Viaje' },
-    ],
-  },
-  {
-    id: 'colecciones',
-    subHeading: 'Temporadas',
-    subcategories: [
-      { label: 'Verano 2025',        href: '/catalogo?coleccion=Verano2025', highlight: true },
-      { label: 'Otoño–Invierno 2025',href: '/catalogo?coleccion=OI2025' },
-      { label: 'Colección Inca Gold',href: '/catalogo?coleccion=IncaGold' },
-      { label: 'Tawantinsuyu',       href: '/catalogo?coleccion=Tawantinsuyu' },
-      { label: 'Chakana',            href: '/catalogo?coleccion=Chakana' },
-    ],
-    sectionTitle: 'Colecciones destacadas',
-    photos: [
-      { label: 'Inca Gold',    image: '/images/colecciones/inca-gold.jpeg',    href: '/catalogo?coleccion=IncaGold' },
-      { label: 'Tawantinsuyu',image: '/images/colecciones/tawantinsuyu.jpeg', href: '/catalogo?coleccion=Tawantinsuyu' },
-      { label: 'Chakana',      image: '/images/colecciones/chakana.jpeg',      href: '/catalogo?coleccion=Chakana' },
+      {
+        label: '100% Baby Alpaca',
+        image: '/images/products/ruana-mod-tocapu-tierra/02-maniqui-frente.webp',
+        href: '/catalogo?material=100%25%20Baby%20Alpaca',
+      },
+      {
+        label: 'Mezcla Alpaca',
+        image: '/images/products/ruana-mod-luna/03-maniqui-frente.webp',
+        href: '/catalogo?material=Mezcla%20Alpaca%20(50%25)',
+      },
     ],
   },
 ]

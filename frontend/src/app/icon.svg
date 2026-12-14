@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#1A0A00"/>
+  <rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#C8860A" stroke-width="2" stroke-opacity="0.7"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="34" fill="#C8860A">A</text>
+  <rect x="14" y="51" width="9" height="3" fill="#C8860A"/>
+  <rect x="23" y="51" width="9" height="3" fill="#8B1A1A"/>
+  <rect x="32" y="51" width="9" height="3" fill="#2D5A3D"/>
+  <rect x="41" y="51" width="9" height="3" fill="#7B5EA7"/>
+</svg>

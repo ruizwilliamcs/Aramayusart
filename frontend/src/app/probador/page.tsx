@@ -1,67 +1,24 @@
-"use client";
+import { notFound } from 'next/navigation'
+import dynamic from 'next/dynamic'
+import { ENABLE_VIRTUAL_TRY_ON } from '@/config/features'
 
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import dynamic from "next/dynamic";
-
-const VirtualFittingRoom = dynamic(
+const ProbadorClient = dynamic(
   () =>
-    import("@components/probador/VirtualFittingRoom").then(
-      (mod) => mod.VirtualFittingRoom,
+    import('@components/probador/ProbadorClient').then(
+      (mod) => mod.ProbadorClient,
     ),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="min-h-screen flex items-center justify-center">
-        Cargando probador virtual...
-      </div>
-    ),
-  },
-);
-import { PRODUCTS } from "@/data/products";
-import { findProductById } from "@/lib/productLookup";
-import { useProductsQuery } from "@/hooks/useCatalogQueries";
+  { ssr: false },
+)
 
-function ProbadorContent() {
-  const searchParams = useSearchParams();
-  const productId = searchParams.get("product");
-  const { data: products = PRODUCTS, isLoading } = useProductsQuery({
-    limit: 50,
-  });
-
-  const product = productId
-    ? findProductById(products, productId)
-    : products[0];
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-gray-500">
-        Cargando producto...
-      </div>
-    );
-  }
-
-  if (!product) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-gray-500">
-        No se encontró el producto seleccionado.
-      </div>
-    );
-  }
-
-  return <VirtualFittingRoom product={product} />;
-}
-
+/**
+ * Ruta /probador temporalmente deshabilitada mediante ENABLE_VIRTUAL_TRY_ON.
+ * Mientras el flag sea `false`, bloquea el acceso público directo y evita cargar
+ * el código pesado de Three.js / React Three Fiber.
+ */
 export default function ProbadorPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center">
-          Cargando probador...
-        </div>
-      }
-    >
-      <ProbadorContent />
-    </Suspense>
-  );
+  if (!ENABLE_VIRTUAL_TRY_ON) {
+    notFound()
+  }
+
+  return <ProbadorClient />
 }

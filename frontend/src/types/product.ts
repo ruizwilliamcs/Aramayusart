@@ -1,19 +1,58 @@
+export interface ProductImage {
+  src: string
+  alt: string
+  width: number
+  height: number
+}
+
+export interface ProductColorOption {
+  name: string
+  hex: string
+  swatches?: string[]
+  note?: string
+}
+
+export interface ReturnPolicySection {
+  title: string
+  summary: string
+  details: { label: string; text: string }[]
+}
+
 export interface Product {
   id: string
+  slug?: string
+  sku?: string
+  brand?: string
   name: string
+  subtitle?: string
+  shortDescription?: string
   description: string
+  fullDescription?: string[]
   category: string
   price: number
+  currency?: 'USD' | 'PEN'
   originalPrice?: number
   images: string[]
-  video360?: string      // path to 360° rotation video in /public
-  colors: string[]       // hex values
-  sizes: string[]        // ['XS','S','M','L','XL','XXL']
-  stock: Record<string, Record<string, number>>  // { 'M': { '#8B1A1A': 5 } }
+  gallery?: ProductImage[]
+  video360?: string
+  colors: string[]
+  colorOptions?: ProductColorOption[]
+  sizes: string[]
+  stock: Record<string, Record<string, number>>
   material: string
-  weight: number         // grams
+  composition?: string
+  weave?: string
+  weight: number
+  origin?: string
+  craftsmanship?: string
+  culturalMeaning?: string
+  features?: string[]
+  careInstructions?: string[]
+  shippingInfo?: string[]
+  returnPolicy?: ReturnPolicySection
+  availabilityText?: string
   tag?: 'Nuevo' | 'Promo' | 'Destacado'
-  model?: string         // model name to map to the 360 images folder
+  model?: string
   featured: boolean
   active: boolean
   createdAt: string
@@ -30,11 +69,9 @@ export interface FilterState {
   categories: string[]
   colors: string[]
   sizes: string[]
+  materials: string[]
   priceMin: number
   priceMax: number
-  onPromo: boolean
-  featured: boolean
-  inStock: boolean
   search: string
-  sortBy: 'relevance' | 'price_asc' | 'price_desc' | 'newest' | 'bestseller'
+  sortBy: 'relevance' | 'price_asc' | 'price_desc' | 'newest'
 }

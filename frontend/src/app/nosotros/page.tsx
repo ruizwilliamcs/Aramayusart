@@ -1,412 +1,338 @@
-"use client";
-import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
 import {
-  Heart,
-  Users,
   Leaf,
-  Award,
-  MapPin,
+  Users,
+  Landmark,
   Sparkles,
+  HeartHandshake,
+  MapPin,
   ArrowRight,
-  Quote,
-} from "lucide-react";
-import { settingsApi } from "@/services/api";
+  Mountain,
+  Compass,
+  Target,
+} from 'lucide-react'
+import { NOSOTROS_OFFICIAL } from '@/data/nosotros'
+import { Breadcrumbs } from '@components/shared/Breadcrumbs'
+import { AndeanDivider } from '@components/shared/AndeanDivider'
 
-const DEFAULT_SETTINGS = {
-  title: "Nuestra historia",
-  subtitle: "Tejiendo cultura desde 1990",
+export const metadata: Metadata = {
+  title: 'Nosotros — Historia, Misión, Visión y Valores | Aramayus Art',
   description:
-    "Prendas artesanales únicas, elaboradas por manos peruanas con técnicas ancestrales transmitidas de generación en generación.",
-  mission:
-    "Preservar y revalorar el arte textil andino creando prendas de alta calidad que conecten nuestra herencia cultural con el mundo moderno.",
-  vision:
-    "Ser la marca referente a nivel global en moda ética y sostenible inspirada en la cosmovisión andina.",
-  image: "/images/nosotros-hero.jpeg",
-};
+    'Conoce la historia de Aramayus Art: más de 20 años transformando la noble fibra de alpaca de los Andes en arte textil, moda consciente e identidad cusqueña.',
+  alternates: { canonical: '/nosotros' },
+}
 
-const VALUES = [
-  {
-    icon: Heart,
-    title: "Hecho con amor",
-    description:
-      "Cada prenda lleva consigo horas de dedicación de artesanas peruanas que han heredado el arte del tejido de sus abuelas. No producimos en masa: creamos con intención.",
-  },
-  {
-    icon: Leaf,
-    title: "Sostenible por naturaleza",
-    description:
-      "Usamos fibras naturales como Alpaca Baby, Algodón Pima y lana de oveja. Nuestros tintes son vegetales y nuestros procesos respetan el agua y la tierra andina.",
-  },
-  {
-    icon: Users,
-    title: "Comunidad primero",
-    description:
-      "El 40% de nuestros ingresos regresa directamente a las comunidades artesanas de Cusco, Puno y Ayacucho, financiando talleres, materiales y educación.",
-  },
-  {
-    icon: Award,
-    title: "Calidad ancestral",
-    description:
-      "Técnicas de tejido con más de 500 años de historia, combinadas con estándares de calidad modernos. Cada pieza es inspeccionada a mano antes de llegar a ti.",
-  },
-];
-
-const TEAM = [
-  {
-    name: "Lucía Aramayo",
-    role: "Fundadora & Directora Creativa",
-    image: "/images/team/lucia.jpeg",
-    quote:
-      "Quería que el mundo viera lo que yo veía en las manos de mi abuela: magia.",
-  },
-  {
-    name: "Rosa Quispe",
-    role: "Maestra Tejedora, Cusco",
-    image: "/images/team/rosa.jpeg",
-    quote:
-      "Tejo desde los 8 años. Cada punto tiene un significado en nuestra cultura.",
-  },
-  {
-    name: "Marco Flores",
-    role: "Director de Operaciones",
-    image: "/images/team/marco.jpeg",
-    quote:
-      "Construimos puentes entre el arte ancestral y el mundo contemporáneo.",
-  },
-];
-
-const MILESTONES = [
-  {
-    year: "2017",
-    text: "Fundación de Aramayus Art en Cusco con 3 artesanas locales.",
-  },
-  {
-    year: "2019",
-    text: "Primera colección internacional presentada en la Feria Artesanal de Lima.",
-  },
-  {
-    year: "2021",
-    text: "Alianza con 12 comunidades andinas. Más de 80 artesanas colaboradoras.",
-  },
-  {
-    year: "2023",
-    text: "Lanzamiento del Probador Virtual: moda ancestral con tecnología moderna.",
-  },
-  {
-    year: "2025",
-    text: "Más de 10,000 prendas enviadas a 35 países. El tejido andino al mundo.",
-  },
-];
+const VALUE_ICONS = {
+  naturaleza: Leaf,
+  comunidades: Users,
+  identidad: Landmark,
+  arte: Sparkles,
+  moda: HeartHandshake,
+} as const
 
 export default function NosotrosPage() {
-  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
-
-  useEffect(() => {
-    settingsApi
-      .getNosotros()
-      .then(({ data }) => setSettings({ ...DEFAULT_SETTINGS, ...data }))
-      .catch(console.error);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-white">
-      <section className="relative h-[70vh] min-h-[500px] flex items-end overflow-hidden">
-        <div className="absolute inset-0 bg-andean-black">
+    <div className="min-h-screen bg-wool-cream">
+      {/* ── Hero Editorial ── */}
+      <section className="relative min-h-[62vh] lg:min-h-[68vh] flex items-end overflow-hidden bg-andean-black text-wool-cream">
+        <div className="absolute inset-0">
           <Image
-            src={settings.image || DEFAULT_SETTINGS.image}
-            alt="Artesanas tejiendo en los Andes"
+            src={NOSOTROS_OFFICIAL.heroImage}
+            alt="Manos artesanas cusqueñas tejiendo fibra natural de alpaca"
             fill
             priority
+            sizes="100vw"
             className="object-cover opacity-50"
           />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-andean-black via-andean-black/30 to-transparent" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-16 w-full">
-          <p className="text-inca-gold text-[11px] tracking-[4px] uppercase font-semibold mb-3">
-            {settings.title}
-          </p>
-          <h1 className="font-display text-4xl md:text-6xl text-wool-cream leading-tight max-w-3xl">
-            Arte que viste,
-            <br />
-            <span className="text-inca-gold italic">alma que perdura</span>
-          </h1>
-          <p className="text-wool-cream/70 text-base mt-4 max-w-xl leading-relaxed">
-            {settings.subtitle}
-          </p>
-        </div>
-      </section>
-
-      {/* ── Historia ──────────────────────────────────────────────────────────── */}
-      <section className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <p className="text-inca-gold text-[10px] tracking-[4px] uppercase font-semibold mb-4">
-            Quiénes somos
-          </p>
-          <h2 className="font-display text-3xl text-andean-black mb-6 leading-tight">
-            Nacimos de una historia de manos y memoria
-          </h2>
-          <div className="space-y-4 text-gray-600 leading-relaxed text-[15px]">
-            <p>{settings.description}</p>
-            <p>
-              Aramayus Art nació en 2017 en las faldas del Cusco, cuando Lucía
-              Aramayo decidió que los tejidos que su abuela le enseñaba merecían
-              llegar a todo el mundo. Lo que comenzó como un pequeño taller con
-              tres artesanas se convirtió en un movimiento cultural.
-            </p>
-            <p>
-              Hoy trabajamos con más de 80 maestras tejedoras de las comunidades
-              de Cusco, Puno y Ayacucho. Cada una preserva técnicas de más de
-              500 años: el telar de cintura, el tejido Wari, los bordados
-              Chakana y los tintes naturales con plantas medicinales andinas.
-            </p>
-            <p>
-              No somos una marca de fast fashion. Somos un archivo vivo de la
-              cultura textil andina, traducida en prendas que puedes usar hoy.
-            </p>
-          </div>
-          <Link
-            href="/catalogo"
-            className="inline-flex items-center gap-2 mt-8 text-sm font-semibold text-andean-black border-b-2 border-inca-gold pb-0.5 hover:text-inca-gold transition-colors group"
-          >
-            Explorar colección
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          <div className="absolute inset-0 bg-gradient-to-t from-andean-black via-andean-black/50 to-andean-black/30" />
         </div>
 
-        <div className="relative">
-          <div className="relative aspect-[4/5] rounded-sm overflow-hidden shadow-2xl">
-            <Image
-              src="/images/imagenart.jpg"
-              alt="Taller de tejido Aramayus Art"
-              fill
-              className="object-cover"
-            />
-          </div>
-          {/* Badge flotante */}
-          <div className="absolute -bottom-6 -left-6 bg-inca-gold text-andean-black px-6 py-4 rounded-sm shadow-xl">
-            <p className="text-3xl font-display font-bold">80+</p>
-            <p className="text-[10px] uppercase tracking-widest font-semibold">
-              Artesanas
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-stone-50 py-20">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-10 items-start">
-          <div className="bg-white border border-gray-100 rounded-sm p-8 shadow-sm">
-            <p className="text-inca-gold text-[10px] tracking-[4px] uppercase font-semibold mb-3">
-              Misión
-            </p>
-            <h2 className="font-display text-3xl text-andean-black mb-4">
-              Nuestra razón de ser
-            </h2>
-            <p className="text-gray-600 leading-relaxed">{settings.mission}</p>
-          </div>
-          <div className="bg-white border border-gray-100 rounded-sm p-8 shadow-sm">
-            <p className="text-inca-gold text-[10px] tracking-[4px] uppercase font-semibold mb-3">
-              Visión
-            </p>
-            <h2 className="font-display text-3xl text-andean-black mb-4">
-              Nuestro horizonte
-            </h2>
-            <p className="text-gray-600 leading-relaxed">{settings.vision}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-stone-50 py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-14">
-            <p className="text-inca-gold text-[10px] tracking-[4px] uppercase font-semibold mb-3">
-              Lo que nos mueve
-            </p>
-            <h2 className="font-display text-3xl text-andean-black">
-              Nuestros valores
-            </h2>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {VALUES.map(({ icon: Icon, title, description }) => (
-              <div
-                key={title}
-                className="bg-white p-8 rounded-sm border border-gray-100 shadow-sm hover:shadow-md transition-shadow group"
-              >
-                <div className="w-10 h-10 bg-inca-gold/10 rounded-sm flex items-center justify-center mb-5 group-hover:bg-inca-gold/20 transition-colors">
-                  <Icon className="w-5 h-5 text-inca-gold" />
-                </div>
-                <h3 className="font-display text-lg text-andean-black mb-3">
-                  {title}
-                </h3>
-                <p className="text-sm text-gray-500 leading-relaxed">
-                  {description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Origen / Mapa ─────────────────────────────────────────────────────── */}
-      <section className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-16 items-center">
-        <div className="relative aspect-[4/3] rounded-sm overflow-hidden shadow-xl order-2 md:order-1">
-          <Image
-            src="/images/ausangate.jpg"
-            alt="Comunidades andinas de Aramayus Art"
-            fill
-            className="object-cover"
+        <div className="relative z-10 container-aramayus pt-12 pb-14 lg:pb-20">
+          <Breadcrumbs
+            items={[
+              { label: 'Inicio', href: '/' },
+              { label: 'Nosotros' },
+            ]}
+            className="mb-6 [&_a]:text-wool-cream/70 [&_span]:text-wool-cream"
           />
-          <div className="absolute inset-0 bg-gradient-to-tr from-andean-black/60 to-transparent flex items-end p-8">
-            <div className="flex items-center gap-2 text-wool-cream">
-              <MapPin className="w-5 h-5 text-inca-gold" />
-              <span className="text-sm font-semibold tracking-wide">
-                Cusco, Puno & Ayacucho — Perú
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="order-1 md:order-2">
-          <p className="text-inca-gold text-[10px] tracking-[4px] uppercase font-semibold mb-4">
-            Raíces profundas
+          <p className="text-inca-gold text-[11px] font-semibold tracking-[0.26em] uppercase mb-3">
+            {NOSOTROS_OFFICIAL.eyebrow}
           </p>
-          <h2 className="font-display text-3xl text-andean-black mb-6 leading-tight">
-            De los Andes al mundo
-          </h2>
-          <div className="space-y-4 text-gray-600 leading-relaxed text-[15px]">
-            <p>
-              Nuestros talleres se ubican a más de 3,400 metros sobre el nivel
-              del mar. En esas alturas, donde el aire es más puro y el tiempo
-              transcurre diferente, las artesanas dan vida a cada pieza.
-            </p>
-            <p>
-              Las comunidades con las que trabajamos tienen acceso a mercados
-              internacionales gracias a Aramayus Art, lo que les permite
-              mantener vivas sus tradiciones sin depender de intermediarios que
-              suelen quedarse con la mayor parte del valor.
-            </p>
-          </div>
-          <div className="mt-8 grid grid-cols-3 gap-4">
-            {[
-              ["35", "Países"],
-              ["10K+", "Prendas"],
-              ["12", "Comunidades"],
-            ].map(([num, label]) => (
-              <div
-                key={label}
-                className="text-center p-4 border border-gray-100 rounded-sm"
-              >
-                <p className="font-display text-2xl text-andean-black font-bold">
-                  {num}
-                </p>
-                <p className="text-[10px] uppercase tracking-widest text-gray-400 mt-1">
-                  {label}
-                </p>
-              </div>
-            ))}
-          </div>
+          <h1 className="heading-hero font-display text-wool-cream max-w-4xl">
+            {NOSOTROS_OFFICIAL.title}
+          </h1>
+          <p className="text-wool-cream/85 text-base sm:text-lg mt-5 max-w-2xl leading-relaxed font-light">
+            {NOSOTROS_OFFICIAL.tagline}
+          </p>
         </div>
       </section>
 
-      {/* ── Línea de tiempo ───────────────────────────────────────────────────── */}
-      <section className="bg-andean-black py-20">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="text-center mb-14">
-            <p className="text-inca-gold text-[10px] tracking-[4px] uppercase font-semibold mb-3">
-              Nuestra trayectoria
-            </p>
-            <h2 className="font-display text-3xl text-wool-cream">
-              El camino recorrido
+      <AndeanDivider />
+
+      {/* ── Quiénes somos / Historia de la marca ── */}
+      <section
+        aria-labelledby="historia-heading"
+        className="container-aramayus py-16 lg:py-24"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <p className="section-eyebrow">Quiénes somos · Herencia familiar</p>
+            <h2
+              id="historia-heading"
+              className="heading-section font-display text-andean-black"
+            >
+              Más de 20 años tejiendo arte, identidad y tradición en Cusco
             </h2>
-          </div>
-          <div className="relative">
-            {/* Línea vertical */}
-            <div className="absolute left-[72px] top-0 bottom-0 w-px bg-inca-gold/20" />
-            <div className="space-y-10">
-              {MILESTONES.map(({ year, text }) => (
-                <div key={year} className="flex gap-8 items-start">
-                  <div className="flex-shrink-0 w-16 text-right">
-                    <span className="text-inca-gold font-display text-lg font-bold">
-                      {year}
-                    </span>
-                  </div>
-                  {/* Punto */}
-                  <div className="flex-shrink-0 w-3 h-3 rounded-full bg-inca-gold mt-1.5 ring-4 ring-inca-gold/20" />
-                  <p className="text-wool-cream/70 text-sm leading-relaxed pt-0.5">
-                    {text}
-                  </p>
-                </div>
+            <div className="space-y-4 text-stone-700 text-sm sm:text-base leading-relaxed">
+              {NOSOTROS_OFFICIAL.storyParagraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
               ))}
             </div>
+            <blockquote className="border-l-4 border-inca-gold bg-white px-5 py-4 rounded-r-sm shadow-sm">
+              <p className="font-display italic text-lg text-andean-black">
+                &ldquo;{NOSOTROS_OFFICIAL.tagline}&rdquo;
+              </p>
+            </blockquote>
+            <div className="pt-2">
+              <Link href="/catalogo" className="btn-dark">
+                Explorar nuestra colección
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 grid grid-cols-12 gap-4 items-center">
+            <div className="col-span-7 relative aspect-[4/5] rounded-sm overflow-hidden shadow-xl border border-warm-stone">
+              <Image
+                src={NOSOTROS_OFFICIAL.storyImages.loom}
+                alt="Tejedora andina en telar tradicional con fibras naturales teñidas"
+                fill
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 1024px) 58vw, 28vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="col-span-5 space-y-4">
+              <div className="relative aspect-[3/4] rounded-sm overflow-hidden shadow-lg border border-warm-stone">
+                <Image
+                  src={NOSOTROS_OFFICIAL.storyImages.herder}
+                  alt="Familia criadora de alpacas en las alturas andinas"
+                  fill
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(max-width: 1024px) 40vw, 20vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="bg-andean-black text-wool-cream p-5 rounded-sm border border-inca-gold/30">
+                <p className="font-display text-3xl text-inca-gold font-bold">20+</p>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-wool-cream/80 mt-1">
+                  Años transformando fibra de alpaca en Cusco
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── Equipo ────────────────────────────────────────────────────────────── */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <div className="text-center mb-14">
-          <p className="text-inca-gold text-[10px] tracking-[4px] uppercase font-semibold mb-3">
-            Las personas detrás
-          </p>
-          <h2 className="font-display text-3xl text-andean-black">
-            Nuestro equipo
-          </h2>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {TEAM.map(({ name, role, image, quote }) => (
-            <div key={name} className="group">
-              <div className="relative aspect-[3/4] rounded-sm overflow-hidden bg-stone-100 mb-5 shadow-md">
-                <Image
-                  src={image}
-                  alt={name}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-andean-black/70 via-transparent to-transparent flex items-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <p className="text-wool-cream/90 text-xs leading-relaxed italic flex gap-2">
-                    <Quote className="w-3 h-3 text-inca-gold flex-shrink-0 mt-0.5" />
-                    {quote}
-                  </p>
-                </div>
+      {/* ── Misión y Visión oficiales ── */}
+      <section
+        aria-labelledby="mision-vision-heading"
+        className="bg-warm-mid py-16 lg:py-24 border-y border-warm-stone/80"
+      >
+        <div className="container-aramayus">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="section-eyebrow">Propósito institucional</p>
+            <h2
+              id="mision-vision-heading"
+              className="heading-section font-display text-andean-black"
+            >
+              Nuestra Misión y Visión
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <article className="bg-white border border-warm-stone rounded-sm p-8 sm:p-10 shadow-sm space-y-4">
+              <div className="w-11 h-11 rounded-sm bg-inca-gold/15 text-inca-gold-dark flex items-center justify-center">
+                <Target className="w-5 h-5" aria-hidden="true" />
               </div>
-              <h3 className="font-display text-lg text-andean-black">{name}</h3>
-              <p className="text-xs text-inca-gold uppercase tracking-widest font-semibold">
-                {role}
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-inca-gold-dark">
+                01 · Propósito
               </p>
-            </div>
-          ))}
+              <h3 className="font-display text-2xl sm:text-3xl text-andean-black">
+                {NOSOTROS_OFFICIAL.mission.title}
+              </h3>
+              <div className="space-y-3 text-sm sm:text-base text-stone-700 leading-relaxed">
+                {NOSOTROS_OFFICIAL.mission.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+            </article>
+
+            <article className="bg-white border border-warm-stone rounded-sm p-8 sm:p-10 shadow-sm space-y-4">
+              <div className="w-11 h-11 rounded-sm bg-coca-green/15 text-coca-green flex items-center justify-center">
+                <Compass className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-coca-green">
+                02 · Horizonte
+              </p>
+              <h3 className="font-display text-2xl sm:text-3xl text-andean-black">
+                {NOSOTROS_OFFICIAL.vision.title}
+              </h3>
+              <div className="space-y-3 text-sm sm:text-base text-stone-700 leading-relaxed">
+                {NOSOTROS_OFFICIAL.vision.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      {/* ── CTA final ─────────────────────────────────────────────────────────── */}
-      <section className="bg-stone-50 border-t border-gray-100">
-        <div className="max-w-3xl mx-auto px-6 py-20 text-center">
-          <Sparkles className="w-8 h-8 text-inca-gold mx-auto mb-6" />
-          <h2 className="font-display text-3xl text-andean-black mb-4">
-            Lleva un pedazo de los Andes contigo
+      {/* ── Nuestra Filosofía Ambiental ── */}
+      <section
+        aria-labelledby="filosofia-ambiental-heading"
+        className="bg-andean-black text-wool-cream py-16 lg:py-24"
+      >
+        <div className="container-aramayus grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 order-2 lg:order-1">
+            <div className="relative aspect-[16/10] rounded-sm overflow-hidden border border-inca-gold/30 shadow-2xl">
+              <Image
+                src={NOSOTROS_OFFICIAL.storyImages.glacier}
+                alt="Glaciares y ecosistemas altoandinos de Cusco, origen de la fibra de alpaca"
+                fill
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 1024px) 95vw, 48vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-andean-black/80 via-transparent to-transparent flex items-end p-5">
+                <div className="flex items-center gap-2 text-wool-cream text-xs sm:text-sm font-medium">
+                  <MapPin className="w-4 h-4 text-inca-gold flex-shrink-0" aria-hidden="true" />
+                  <span>Ecosistemas Altoandinos · Cusco, Perú</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 order-1 lg:order-2 space-y-5">
+            <div className="inline-flex items-center gap-2 text-inca-gold text-[11px] font-semibold uppercase tracking-[0.24em]">
+              <Mountain className="w-4 h-4" aria-hidden="true" />
+              Compromiso con los Andes
+            </div>
+            <h2
+              id="filosofia-ambiental-heading"
+              className="heading-section font-display text-wool-cream"
+            >
+              {NOSOTROS_OFFICIAL.environmentalPhilosophy.title}
+            </h2>
+            <div className="space-y-4 text-sm sm:text-base text-wool-cream/80 leading-relaxed">
+              {NOSOTROS_OFFICIAL.environmentalPhilosophy.paragraphs.map(
+                (p, idx) => (
+                  <p key={idx}>{p}</p>
+                ),
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Nuestros 5 Valores Fundamentales ── */}
+      <section
+        aria-labelledby="valores-heading"
+        className="container-aramayus py-16 lg:py-24"
+      >
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <p className="section-eyebrow">Principios que guían cada tejido</p>
+          <h2
+            id="valores-heading"
+            className="heading-section font-display text-andean-black"
+          >
+            Nuestros 5 valores fundamentales
           </h2>
-          <p className="text-gray-500 text-sm leading-relaxed mb-8">
-            Cada prenda que eliges apoya a una artesana, preserva una técnica
-            ancestral y te conecta con una cultura de más de 500 años de
-            historia.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/catalogo"
-              className="btn-dark px-8 py-3.5 text-xs tracking-widest uppercase font-semibold inline-flex items-center justify-center gap-2"
-            >
-              <ArrowRight className="w-4 h-4" /> Ver colección
-            </Link>
-            <Link
-              href="/contacto"
-              className="px-8 py-3.5 text-xs tracking-widest uppercase font-semibold border-2 border-andean-black text-andean-black hover:bg-andean-black hover:text-wool-cream transition-colors rounded-sm inline-flex items-center justify-center"
-            >
-              Contáctanos
-            </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+          {NOSOTROS_OFFICIAL.values.map((val, idx) => {
+            const Icon = VALUE_ICONS[val.key]
+            return (
+              <article
+                key={val.key}
+                className="bg-white border border-warm-stone rounded-sm p-6 shadow-sm hover:shadow-md hover:border-inca-gold/50 transition-all flex flex-col"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-sm bg-inca-gold/12 text-inca-gold-dark flex items-center justify-center">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <span className="font-display text-lg text-stone-300 font-bold">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <h3 className="font-display text-lg text-andean-black mb-2.5">
+                  {val.title}
+                </h3>
+                <p className="text-sm text-stone-600 leading-relaxed">
+                  {val.description}
+                </p>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* ── Identidad Andina y Moda Consciente (Cierre editorial) ── */}
+      <section className="bg-warm-mid border-t border-warm-stone py-16 lg:py-20">
+        <div className="container-aramayus grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div className="relative aspect-[3/4] rounded-sm overflow-hidden shadow-md border border-warm-stone">
+              <Image
+                src={NOSOTROS_OFFICIAL.storyImages.conscious}
+                alt="Moda consciente y diseño contemporáneo en fibra natural de los Andes"
+                fill
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 1024px) 46vw, 20vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-[3/4] rounded-sm overflow-hidden shadow-md border border-warm-stone mt-6">
+              <Image
+                src={NOSOTROS_OFFICIAL.storyImages.ausangate}
+                alt="Paisaje andino de Ausangate en Cusco, Perú"
+                fill
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 1024px) 46vw, 20vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <p className="section-eyebrow">Del corazón de Cusco al mundo</p>
+            <h2 className="heading-section font-display text-andean-black">
+              Lleva contigo el arte textil de los Andes
+            </h2>
+            <p className="text-sm sm:text-base text-stone-700 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Cada prenda de Aramayus Art honra el trabajo de las familias
+              criadoras y artesanas, preservando el patrimonio textil andino y
+              ofreciendo calidad duradera en fibra natural de alpaca.
+            </p>
+            <div className="flex flex-wrap justify-center lg:justify-start gap-3.5 pt-2">
+              <Link href="/catalogo" className="btn-dark px-8">
+                Ver colección oficial
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link href="/contacto" className="btn-outline-dark px-8">
+                Contáctanos
+              </Link>
+            </div>
           </div>
         </div>
       </section>
     </div>
-  );
+  )
 }

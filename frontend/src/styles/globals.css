@@ -4,24 +4,130 @@
 
 @layer base {
   :root {
-    --color-gold:   #C8860A;
-    --color-black:  #1A0A00;
-    --color-red:    #8B1A1A;
-    --color-green:  #2D5A3D;
+    --color-gold: #C8860A;
+    --color-gold-dark: #9E6806;
+    --color-black: #1A0A00;
+    --color-red: #8B1A1A;
+    --color-green: #2D5A3D;
     --color-purple: #7B5EA7;
-    --color-cream:  #F5F0E8;
+    --color-cream: #F5F0E8;
+    --header-height: 4.25rem;
   }
-  html { scroll-behavior: smooth; }
-  body { @apply bg-wool-cream text-andean-black font-sans; }
-  h1,h2,h3 { @apply font-display; }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-wool-cream text-andean-black font-sans antialiased selection:bg-inca-gold/25 selection:text-andean-black;
+    overflow-x: clip;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-inca-gold;
+  }
 }
 
 @layer components {
-  .btn-primary   { @apply bg-inca-gold text-andean-black px-6 py-3 text-xs tracking-widest uppercase font-semibold rounded-sm hover:bg-yellow-600 transition-colors; }
-  .btn-secondary { @apply bg-transparent text-wool-cream border border-wool-cream/40 px-6 py-3 text-xs tracking-widest uppercase rounded-sm hover:border-inca-gold hover:text-inca-gold transition-colors; }
-  .btn-dark      { @apply bg-andean-black text-wool-cream px-6 py-3 text-xs tracking-widest uppercase font-semibold rounded-sm hover:bg-wiphala-red transition-colors; }
-  .andean-divider { @apply w-full h-2 bg-andean-pattern; }
-  .section-eyebrow { @apply text-inca-gold text-xs tracking-widest uppercase mb-2; }
-  .card          { @apply bg-white border border-gray-100 rounded-sm overflow-hidden; }
-  .input-base    { @apply border border-gray-200 rounded-sm px-3 py-2 text-sm focus:outline-none focus:border-inca-gold; }
+  /* Contenedor fluido adaptado desde 320px hasta Super Ultrawide 5120px */
+  .container-aramayus {
+    width: 100%;
+    max-width: min(94vw, 1536px);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  .container-editorial {
+    width: 100%;
+    max-width: min(92vw, 1240px);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  /* Tipografía fluida */
+  .heading-hero {
+    font-size: clamp(2.15rem, 5vw + 0.5rem, 4.75rem);
+    line-height: 1.06;
+  }
+
+  .heading-section {
+    font-size: clamp(1.75rem, 2.4vw + 0.75rem, 2.75rem);
+    line-height: 1.15;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-inca-gold text-andean-black px-6 py-3 min-h-[44px] text-xs tracking-[0.16em] uppercase font-semibold rounded-sm hover:bg-[#b57808] active:scale-[0.99] transition-all;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-wool-cream border border-wool-cream/45 px-6 py-3 min-h-[44px] text-xs tracking-[0.16em] uppercase font-medium rounded-sm hover:border-inca-gold hover:text-inca-gold transition-all;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 bg-andean-black text-wool-cream px-6 py-3 min-h-[44px] text-xs tracking-[0.16em] uppercase font-semibold rounded-sm hover:bg-wiphala-red active:scale-[0.99] transition-all;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-andean-black border border-andean-black/30 px-6 py-3 min-h-[44px] text-xs tracking-[0.16em] uppercase font-semibold rounded-sm hover:border-andean-black hover:bg-andean-black hover:text-wool-cream transition-all;
+  }
+
+  .andean-divider {
+    @apply w-full h-1.5 bg-andean-pattern opacity-90;
+  }
+
+  .section-eyebrow {
+    @apply text-inca-gold-dark text-[11px] font-semibold tracking-[0.24em] uppercase mb-2.5;
+  }
+
+  .card {
+    @apply bg-white border border-warm-stone/80 rounded-sm overflow-hidden shadow-[0_1px_3px_rgba(26,10,0,0.04)] transition-shadow duration-300;
+  }
+
+  .input-base {
+    @apply border border-warm-stone bg-white rounded-sm px-3.5 py-2.5 min-h-[42px] text-sm text-andean-black placeholder:text-stone-400 focus:outline-none focus:border-inca-gold focus:ring-1 focus:ring-inca-gold transition-colors;
+  }
+
+  .product-grid-container {
+    container-type: inline-size;
+  }
+
+  /* Skip link accesible */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-inca-gold focus:text-andean-black focus:px-4 focus:py-2.5 focus:rounded-sm focus:text-xs focus:font-bold focus:uppercase focus:tracking-wider focus:shadow-lg;
+  }
+}
+
+/* Container queries para tarjetas de producto y cuadrículas */
+@container (min-width: 1180px) {
+  .cq-product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1460px) {
+  .cq-product-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Respetar prefers-reduced-motion (WCAG 2.2 AA) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

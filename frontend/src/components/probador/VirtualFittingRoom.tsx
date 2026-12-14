@@ -60,7 +60,7 @@ export function VirtualFittingRoom({ product }: FittingRoomProps) {
     "/images/products/Milano/rotacion-360.mp4";
   const posterUrl =
     product.images?.[0] ||
-    (folderName ? `/images/products/${folderName}/milano.jpeg` : "");
+    "/images/products/chompa-mod-milano/01-principal.webp";
 
   // Calculador de talla recomendada (heurística básica con IMC)
   useEffect(() => {
@@ -96,7 +96,7 @@ export function VirtualFittingRoom({ product }: FittingRoomProps) {
 
     for (let i = 0; i < TOTAL_IMAGES; i++) {
       const img = new window.Image();
-      img.src = `/images/products/${folderName}/${i}.png`;
+      img.src = product.images?.[i] || product.images?.[0] || "/images/products/chompa-mod-milano/01-principal.webp";
       img.onload = img.onerror = () => {
         loadedCount++;
         if (!cancelled && loadedCount === TOTAL_IMAGES) {
@@ -229,7 +229,9 @@ export function VirtualFittingRoom({ product }: FittingRoomProps) {
     setCurrentIdx(0);
   };
 
-  const currentImageUrl = `/images/products/${folderName}/${currentIdx}.png`;
+  const currentImageUrl =
+    product.images?.[currentIdx % Math.max(1, product.images?.length || 1)] ||
+    "/images/products/chompa-mod-milano/01-principal.webp";
   const isReady = isVideoProduct ? videoReady : imagesLoaded;
 
   return (

@@ -1,5 +1,6 @@
 export type ProductLookupItem = {
   id?: string | number;
+  sku?: string;
   model?: string;
   slug?: string;
   name?: string;
@@ -23,12 +24,17 @@ export function findProductById<T extends ProductLookupItem>(
 
   const exactMatch = products.find((product) => {
     const id = normalize(product.id);
+    const sku = normalize(product.sku);
     const model = normalize(product.model);
     const slug = normalize(product.slug);
     const name = normalize(product.name);
 
     return (
-      id === target || model === target || slug === target || name === target
+      id === target ||
+      sku === target ||
+      model === target ||
+      slug === target ||
+      name === target
     );
   });
 
@@ -38,12 +44,14 @@ export function findProductById<T extends ProductLookupItem>(
 
   return products.find((product) => {
     const id = normalize(product.id);
+    const sku = normalize(product.sku);
     const model = normalize(product.model);
     const slug = normalize(product.slug);
     const name = normalize(product.name);
 
     return (
       id.includes(target) ||
+      sku.includes(target) ||
       model.includes(target) ||
       slug.includes(target) ||
       name.includes(target)

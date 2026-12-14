@@ -7,16 +7,31 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   images: {
+    loader: 'custom',
+    loaderFile: './src/lib/webpImageLoader.ts',
     remotePatterns: [
-      { protocol: 'http',  hostname: 'localhost' },
+      { protocol: 'http', hostname: 'localhost' },
       { protocol: 'https', hostname: 'res.cloudinary.com' },
       { protocol: 'https', hostname: 'lpjixasyjxcvyljsepiq.supabase.co' },
     ],
-    formats: ['image/avif', 'image/webp'],
-    minimumCacheTTL: 86400,
+    deviceSizes: [360, 480, 640, 768, 960, 1024, 1280, 1536, 1920, 2560],
+    imageSizes: [64, 96, 128, 256, 384, 480],
   },
   experimental: {
     optimizeCss: true,
+  },
+  async headers() {
+    return [
+      {
+        source: '/images/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+    ]
   },
   async rewrites() {
     return [
