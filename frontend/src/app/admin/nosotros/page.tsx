@@ -86,7 +86,7 @@ export default function NosotrosAdminPage() {
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <h1 className="text-2xl font-display text-andean-black flex items-center gap-2">
+        <h1 className="text-2xl font-heading text-andean-black flex items-center gap-2">
           <LayoutTemplate className="w-6 h-6 text-inca-gold" />
           Página Nosotros
         </h1>

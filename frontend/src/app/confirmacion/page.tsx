@@ -24,7 +24,7 @@ function ConfirmacionContent() {
         <CheckCircle className="w-10 h-10 text-green-500" />
       </div>
       
-      <h1 className="text-3xl md:text-4xl font-display text-andean-black mb-4">
+      <h1 className="text-3xl md:text-4xl font-heading text-andean-black mb-4">
         ¡Gracias por tu compra!
       </h1>
       <p className="text-gray-600 mb-8 max-w-md mx-auto">

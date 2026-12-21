@@ -32,7 +32,7 @@ export default function Modelo360Page() {
           <p className="text-xs text-inca-gold-dark tracking-[0.25em] uppercase mb-2 font-medium">
             Visor interactivo
           </p>
-          <h1 className="font-display text-4xl md:text-5xl text-andean-black mb-3">
+          <h1 className="font-heading text-4xl md:text-5xl text-andean-black mb-3">
             Vista 360°
           </h1>
           <p className="text-stone-500 text-sm max-w-md mx-auto">

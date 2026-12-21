@@ -99,7 +99,7 @@ export function Sidebar({
       >
         <div className="flex items-center justify-between p-4 border-b border-warm-stone/80">
           {!collapsed && (
-            <span className="font-display text-sm font-semibold text-andean-black tracking-wide">
+            <span className="font-heading text-sm font-semibold text-andean-black tracking-wide">
               Explorar colección
             </span>
           )}
@@ -194,10 +194,10 @@ export function Sidebar({
           <Link
             href="/"
             onClick={onClose}
-            className="font-display text-xl text-inca-gold italic leading-tight"
+            className="font-heading font-semibold tracking-[0.04em] text-xl text-inca-gold leading-tight"
           >
             Aramayus
-            <span className="block text-wool-cream/80 not-italic text-[9px] tracking-[0.28em] font-sans uppercase">
+            <span className="block text-wool-cream/80 text-[9px] tracking-[0.26em] font-sans font-light uppercase mt-0.5">
               Art Textil Andino
             </span>
           </Link>

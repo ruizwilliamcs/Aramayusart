@@ -17,7 +17,7 @@ export function BrandStoryPreview() {
           </p>
           <h2
             id="story-preview-heading"
-            className="heading-section font-display text-wool-cream"
+            className="heading-section font-heading text-wool-cream"
           >
             {NOSOTROS_OFFICIAL.title}
           </h2>

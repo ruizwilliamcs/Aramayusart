@@ -1,0 +1,561 @@
+/* ==========================================================================
+   HeroSlider — Estilos completamente aislados (CSS Module)
+   No afecta Header, Footer, Sidebar, catálogo ni estilos globales.
+   Escalado proporcional mediante aspect-ratio, container-type: inline-size,
+   cqw, clamp(), calc() y porcentajes.
+   ========================================================================== */
+
+.sliderRoot {
+  position: relative;
+  width: 100%;
+  background-color: #f5f0e8;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Lienzo principal del carrusel:
+   - Móvil (< 768px): proporción 4:5 (1080 × 1350) inspirada en Amano Yarns
+   - Tablet / Escritorio (>= 768px): proporción panorámica 8:3 (1920 × 720)
+   - Ultrawide (> 2133px): altura controlada sin deformar ni recortar prendas */
+.viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: min(82svh, 660px);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+@media (min-width: 768px) {
+  .viewport {
+    aspect-ratio: 8 / 3;
+    max-height: min(74vh, 800px);
+  }
+}
+
+.slidesTrack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Diapositiva individual con transición crossfade suave (650 ms) */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    opacity var(--hero-transition-ms, 650ms) cubic-bezier(0.25, 0.1, 0.25, 1),
+    visibility 0s linear var(--hero-transition-ms, 650ms);
+  background-color: var(--hero-backdrop, #efe8dc);
+  will-change: opacity;
+}
+
+.slideActive {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+  transition:
+    opacity var(--hero-transition-ms, 650ms) cubic-bezier(0.25, 0.1, 0.25, 1),
+    visibility 0s linear 0s;
+}
+
+/* Escenario editorial proporcional:
+   Hasta 2133px ocupa 100% edge-to-edge; en ultrawide (2560/3440/5120) mantiene
+   proporción exacta 8:3 centrada con bordes suavemente fundidos al fondo ambiental
+   para que textos y fotografías conserven su relación espacial exacta. */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin-inline: auto;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+@media (min-width: 2134px) {
+  .stage {
+    max-width: min(100%, 2133px);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 3.5%,
+      #000 96.5%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 3.5%,
+      #000 96.5%,
+      transparent 100%
+    );
+  }
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-mobile-focal, center top);
+  transform: scale(1.015);
+  transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slideActive .image {
+  transform: scale(1);
+}
+
+@media (min-width: 768px) {
+  .image {
+    object-position: var(--hero-focal, center center);
+  }
+}
+
+/* Superposición configurable por banner (muy sutil por defecto) */
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: #1a0a00;
+  opacity: var(--hero-overlay-intensity, 0);
+}
+
+/* ==========================================================================
+   Bloque de contenido HTML independiente de la fotografía
+   - Móvil (< 768px): composición vertical equilibrada en la franja inferior
+   - Tablet / Escritorio (>= 768px): coordenadas relativas (%) + escalado cqw
+   ========================================================================== */
+.content {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 5.5%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(0.35rem, 2.2cqw, 0.72rem);
+  transform: translateY(8px);
+  opacity: 0;
+  transition:
+    opacity 550ms ease-out 140ms,
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+}
+
+.slideActive .content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .content {
+    right: auto;
+    bottom: auto;
+    left: var(--hero-left, 50%);
+    top: var(--hero-top, 50%);
+    width: var(--hero-width, 45%);
+    align-items: var(--hero-align-items, center);
+    text-align: var(--hero-text-align, center);
+    gap: clamp(0.32rem, 0.92cqw, 1.2rem);
+    transform: translateY(calc(-50% + 10px));
+  }
+
+  .slideActive .content {
+    transform: translateY(-50%);
+  }
+}
+
+/* Esquemas de contraste (móvil y escritorio independientes) */
+.toneDark {
+  color: #24160e;
+}
+
+.toneLight {
+  color: #faf6ef;
+}
+
+@media (max-width: 767px) {
+  .mobileToneDark {
+    color: #24160e;
+  }
+
+  .mobileToneLight {
+    color: #faf6ef;
+  }
+}
+
+/* Antetítulo limpio usando el sistema tipográfico global (Montserrat) */
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(9px, 2.4cqw, 11.5px);
+  font-weight: var(--font-weight-semibold, 600);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.82;
+  line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+  .eyebrow {
+    font-size: clamp(8.5px, 0.68cqw, 14px);
+    letter-spacing: 0.22em;
+  }
+}
+
+/* Título principal artesanal usando --font-display (Amatic SC) */
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 10cqw, 50px);
+  font-weight: var(--font-weight-bold, 700);
+  line-height: 0.98;
+  letter-spacing: var(--tracking-display, 0.04em);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: clamp(34px, 4.75cqw, 100px);
+    line-height: 0.98;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Banda editorial del subtítulo (inspirada en Amano Yarns, limpia y adaptable) */
+.subtitleBand {
+  margin: 0;
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: clamp(9.5px, 2.55cqw, 13px);
+  font-weight: var(--font-weight-semibold, 600);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  padding: 0.42em 1.05em;
+  border-radius: 0.35em;
+  background-color: var(--hero-accent-bg, #9a5438);
+  color: var(--hero-accent-fg, #faf6ef);
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .subtitleBand {
+    font-size: clamp(9.5px, 0.88cqw, 18px);
+    letter-spacing: 0.14em;
+    padding: 0.42em 1.35em;
+  }
+}
+
+/* Texto complementario usando --font-body (Montserrat) */
+.description {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(11px, 3cqw, 14px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: 1.48;
+  max-width: 34ch;
+  opacity: 0.92;
+}
+
+@media (min-width: 768px) {
+  .description {
+    font-size: clamp(11px, 0.95cqw, 19.5px);
+    line-height: 1.52;
+    max-width: 44ch;
+  }
+}
+
+/* Botón CTA proporcional usando --font-heading (Montserrat) */
+.ctaWrapper {
+  margin-top: clamp(0.15rem, 1.2cqw, 0.45rem);
+}
+
+@media (min-width: 768px) {
+  .ctaWrapper {
+    margin-top: clamp(0.2rem, 0.55cqw, 0.75rem);
+  }
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  font-family: var(--font-heading);
+  font-size: clamp(10px, 2.55cqw, 12.5px);
+  font-weight: var(--font-weight-semibold, 600);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.85em 1.8em;
+  min-height: 38px;
+  border-radius: 9999px;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 180ms ease;
+}
+
+@media (min-width: 768px) {
+  .ctaButton {
+    font-size: clamp(9.5px, 0.82cqw, 16.5px);
+    padding: 0.85em 2.1em;
+    min-height: clamp(32px, 2.9cqw, 56px);
+  }
+}
+
+.ctaButton:hover {
+  transform: translateY(-1px);
+}
+
+.ctaButton:focus-visible {
+  outline: 2px solid #c8860a;
+  outline-offset: 3px;
+}
+
+.btnDark {
+  background-color: #24160e;
+  color: #faf6ef;
+  border-color: #24160e;
+}
+
+.btnDark:hover {
+  background-color: #3d271a;
+  border-color: #3d271a;
+}
+
+.btnEarth {
+  background-color: #24160e;
+  color: #faf6ef;
+  border-color: #24160e;
+}
+
+.btnEarth:hover {
+  background-color: #2d5a3d;
+  border-color: #2d5a3d;
+}
+
+.btnGold {
+  background-color: #c8860a;
+  color: #1a0a00;
+  border-color: #c8860a;
+}
+
+.btnGold:hover {
+  background-color: #dba024;
+  border-color: #dba024;
+}
+
+.btnLight {
+  background-color: #faf6ef;
+  color: #1a0a00;
+  border-color: #faf6ef;
+}
+
+.btnLight:hover {
+  background-color: #c8860a;
+  border-color: #c8860a;
+  color: #1a0a00;
+}
+
+/* ==========================================================================
+   Flechas laterales discretas (visibles en interacción / hover / foco)
+   ========================================================================== */
+.navArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: clamp(34px, 3.2vw, 44px);
+  height: clamp(34px, 3.2vw, 44px);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background-color: rgba(26, 10, 0, 0.28);
+  color: #faf6ef;
+  backdrop-filter: blur(4px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 240ms ease,
+    background-color 200ms ease,
+    transform 180ms ease;
+}
+
+.sliderRoot:hover .navArrow,
+.sliderRoot:has(:focus-visible) .navArrow {
+  opacity: 1;
+}
+
+.navArrow:hover {
+  background-color: rgba(26, 10, 0, 0.56);
+}
+
+.navArrow:focus-visible {
+  opacity: 1;
+  outline: 2px solid #c8860a;
+  outline-offset: 2px;
+}
+
+.navPrev {
+  left: clamp(8px, 1.4vw, 22px);
+}
+
+.navNext {
+  right: clamp(8px, 1.4vw, 22px);
+}
+
+@media (max-width: 767px) {
+  .navArrow {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Barra de indicadores inferiores (estilo limpio Amano Yarns debajo del banner)
+   Únicamente 4 puntos circulares centrados visibles.
+   ========================================================================== */
+.controlsBar {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  background-color: #f5f0e8;
+}
+
+.dotsList {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+.dotButton {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 9999px;
+}
+
+.dotButton:focus-visible {
+  outline: 2px solid #c8860a;
+  outline-offset: 1px;
+}
+
+.dotVisual {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #d5d0c8;
+  transition:
+    background-color 260ms ease,
+    transform 260ms ease;
+}
+
+.dotButton:hover .dotVisual {
+  background-color: #9e9487;
+}
+
+.dotButtonActive .dotVisual {
+  background-color: #3d2b1f;
+  transform: scale(1.12);
+}
+
+/* Control accesible de pausa/reanudación oculto visualmente hasta recibir foco de teclado */
+.srPauseButton {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.srPauseButton:focus-visible {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: nowrap;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid #3d2b1f;
+  background-color: #faf6ef;
+  color: #1a0a00;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  outline: 2px solid #c8860a;
+  outline-offset: 2px;
+  z-index: 10;
+}
+
+/* Respetar prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slideActive,
+  .image,
+  .content,
+  .dotVisual,
+  .navArrow,
+  .ctaButton {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .image,
+  .slideActive .image {
+    transform: none !important;
+  }
+
+  .content {
+    transform: none;
+  }
+
+  @media (min-width: 768px) {
+    .content,
+    .slideActive .content {
+      transform: translateY(-50%);
+    }
+  }
+}

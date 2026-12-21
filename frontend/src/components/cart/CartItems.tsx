@@ -15,7 +15,7 @@ export function CartItems() {
         <div className="w-14 h-14 mx-auto rounded-full bg-wool-cream flex items-center justify-center text-inca-gold-dark">
           <ShoppingBag className="w-6 h-6" aria-hidden="true" />
         </div>
-        <h2 className="font-display text-2xl text-andean-black">
+        <h2 className="font-heading text-2xl text-andean-black">
           Tu carrito está vacío
         </h2>
         <p className="text-sm text-stone-500 max-w-sm mx-auto">
@@ -63,7 +63,7 @@ export function CartItems() {
             <div className="min-w-0">
               <Link
                 href={`/producto/${item.product.id}`}
-                className="font-display text-base sm:text-lg text-andean-black hover:text-inca-gold-dark transition-colors block mb-1"
+                className="font-heading text-base sm:text-lg text-andean-black hover:text-inca-gold-dark transition-colors block mb-1"
               >
                 {item.product.name}
               </Link>

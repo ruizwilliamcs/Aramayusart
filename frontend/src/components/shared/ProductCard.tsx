@@ -127,7 +127,7 @@ export function ProductCard({
               )}
             </div>
             <Link href={`/producto/${product.id}`}>
-              <h3 className="font-display text-xl sm:text-2xl text-andean-black group-hover:text-inca-gold-dark transition-colors mb-2">
+              <h3 className="font-heading font-semibold text-xl sm:text-2xl text-andean-black group-hover:text-inca-gold-dark transition-colors mb-2">
                 {product.name}
               </h3>
             </Link>
@@ -149,7 +149,7 @@ export function ProductCard({
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-warm-stone/70">
             <div>
-              <p className="text-xl font-bold text-andean-black">
+              <p className="price-text text-xl font-bold text-andean-black">
                 {formatPrice(product.price, product.currency)}
               </p>
               {product.availabilityText && (
@@ -282,7 +282,7 @@ export function ProductCard({
           </div>
 
           <Link href={`/producto/${product.id}`}>
-            <h3 className="font-display text-base sm:text-lg leading-snug text-andean-black group-hover:text-inca-gold-dark transition-colors line-clamp-2 mb-1.5">
+            <h3 className="font-heading font-semibold text-base sm:text-lg leading-snug text-andean-black group-hover:text-inca-gold-dark transition-colors line-clamp-2 mb-1.5">
               {product.name}
             </h3>
           </Link>
@@ -321,7 +321,7 @@ export function ProductCard({
         <div className="pt-3 border-t border-warm-stone/70 space-y-2.5">
           <div className="flex items-baseline justify-between gap-2">
             <div>
-              <span className="text-lg font-bold text-andean-black">
+              <span className="price-text text-lg font-bold text-andean-black">
                 {formatPrice(product.price, product.currency)}
               </span>
               {product.originalPrice && (

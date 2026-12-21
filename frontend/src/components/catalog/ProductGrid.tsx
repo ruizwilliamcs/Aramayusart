@@ -423,7 +423,7 @@ export function ProductGrid() {
           </div>
         ) : (
           <div className="bg-white border border-warm-stone rounded-sm p-12 text-center space-y-4">
-            <p className="font-display text-2xl text-andean-black">
+            <p className="font-heading text-2xl text-andean-black">
               No encontramos prendas con esos filtros
             </p>
             <p className="text-sm text-stone-500 max-w-md mx-auto">

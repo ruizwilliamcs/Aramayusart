@@ -60,7 +60,7 @@ export default function NosotrosPage() {
           <p className="text-inca-gold text-[11px] font-semibold tracking-[0.26em] uppercase mb-3">
             {NOSOTROS_OFFICIAL.eyebrow}
           </p>
-          <h1 className="heading-hero font-display text-wool-cream max-w-4xl">
+          <h1 className="heading-artisan font-display text-wool-cream max-w-4xl">
             {NOSOTROS_OFFICIAL.title}
           </h1>
           <p className="text-wool-cream/85 text-base sm:text-lg mt-5 max-w-2xl leading-relaxed font-light">
@@ -81,7 +81,7 @@ export default function NosotrosPage() {
             <p className="section-eyebrow">Quiénes somos · Herencia familiar</p>
             <h2
               id="historia-heading"
-              className="heading-section font-display text-andean-black"
+              className="heading-section font-heading text-andean-black"
             >
               Más de 20 años tejiendo arte, identidad y tradición en Cusco
             </h2>
@@ -91,7 +91,7 @@ export default function NosotrosPage() {
               ))}
             </div>
             <blockquote className="border-l-4 border-inca-gold bg-white px-5 py-4 rounded-r-sm shadow-sm">
-              <p className="font-display italic text-lg text-andean-black">
+              <p className="font-sans italic font-medium text-base sm:text-lg text-andean-black">
                 &ldquo;{NOSOTROS_OFFICIAL.tagline}&rdquo;
               </p>
             </blockquote>
@@ -128,7 +128,7 @@ export default function NosotrosPage() {
                 />
               </div>
               <div className="bg-andean-black text-wool-cream p-5 rounded-sm border border-inca-gold/30">
-                <p className="font-display text-3xl text-inca-gold font-bold">20+</p>
+                <p className="font-heading text-3xl text-inca-gold font-bold">20+</p>
                 <p className="text-[11px] uppercase tracking-[0.18em] text-wool-cream/80 mt-1">
                   Años transformando fibra de alpaca en Cusco
                 </p>
@@ -148,7 +148,7 @@ export default function NosotrosPage() {
             <p className="section-eyebrow">Propósito institucional</p>
             <h2
               id="mision-vision-heading"
-              className="heading-section font-display text-andean-black"
+              className="heading-section font-heading text-andean-black"
             >
               Nuestra Misión y Visión
             </h2>
@@ -162,7 +162,7 @@ export default function NosotrosPage() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-inca-gold-dark">
                 01 · Propósito
               </p>
-              <h3 className="font-display text-2xl sm:text-3xl text-andean-black">
+              <h3 className="font-heading text-2xl sm:text-3xl text-andean-black">
                 {NOSOTROS_OFFICIAL.mission.title}
               </h3>
               <div className="space-y-3 text-sm sm:text-base text-stone-700 leading-relaxed">
@@ -179,7 +179,7 @@ export default function NosotrosPage() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-coca-green">
                 02 · Horizonte
               </p>
-              <h3 className="font-display text-2xl sm:text-3xl text-andean-black">
+              <h3 className="font-heading text-2xl sm:text-3xl text-andean-black">
                 {NOSOTROS_OFFICIAL.vision.title}
               </h3>
               <div className="space-y-3 text-sm sm:text-base text-stone-700 leading-relaxed">
@@ -225,7 +225,7 @@ export default function NosotrosPage() {
             </div>
             <h2
               id="filosofia-ambiental-heading"
-              className="heading-section font-display text-wool-cream"
+              className="heading-section font-heading text-wool-cream"
             >
               {NOSOTROS_OFFICIAL.environmentalPhilosophy.title}
             </h2>
@@ -249,7 +249,7 @@ export default function NosotrosPage() {
           <p className="section-eyebrow">Principios que guían cada tejido</p>
           <h2
             id="valores-heading"
-            className="heading-section font-display text-andean-black"
+            className="heading-section font-heading text-andean-black"
           >
             Nuestros 5 valores fundamentales
           </h2>
@@ -267,11 +267,11 @@ export default function NosotrosPage() {
                   <div className="w-10 h-10 rounded-sm bg-inca-gold/12 text-inca-gold-dark flex items-center justify-center">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <span className="font-display text-lg text-stone-300 font-bold">
+                  <span className="font-heading text-lg text-stone-300 font-bold">
                     0{idx + 1}
                   </span>
                 </div>
-                <h3 className="font-display text-lg text-andean-black mb-2.5">
+                <h3 className="font-heading text-lg text-andean-black mb-2.5">
                   {val.title}
                 </h3>
                 <p className="text-sm text-stone-600 leading-relaxed">
@@ -313,7 +313,7 @@ export default function NosotrosPage() {
 
           <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
             <p className="section-eyebrow">Del corazón de Cusco al mundo</p>
-            <h2 className="heading-section font-display text-andean-black">
+            <h2 className="heading-section font-heading text-andean-black">
               Lleva contigo el arte textil de los Andes
             </h2>
             <p className="text-sm sm:text-base text-stone-700 leading-relaxed max-w-2xl mx-auto lg:mx-0">

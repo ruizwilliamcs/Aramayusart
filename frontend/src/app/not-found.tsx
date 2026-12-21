@@ -6,7 +6,7 @@ export default function NotFound() {
     <section className="min-h-[70vh] flex items-center justify-center bg-wool-cream px-4 py-16">
       <div className="max-w-lg text-center space-y-5 bg-white border border-warm-stone rounded-sm p-8 sm:p-12 shadow-sm">
         <p className="section-eyebrow">Página no disponible</p>
-        <h1 className="font-display text-4xl sm:text-5xl text-andean-black">
+        <h1 className="font-heading text-4xl sm:text-5xl text-andean-black">
           No encontramos esta sección
         </h1>
         <p className="text-sm sm:text-base text-stone-600 leading-relaxed">

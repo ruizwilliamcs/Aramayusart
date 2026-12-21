@@ -21,7 +21,7 @@ export function VirtualTryOnBanner() {
             Tecnología exclusiva
           </span>
 
-          <h2 className="font-display text-4xl text-wool-cream leading-tight mb-4">
+          <h2 className="font-heading text-4xl text-wool-cream leading-tight mb-4">
             Descubre cada detalle. Encuentra tu ajuste ideal.
           </h2>
 

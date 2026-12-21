@@ -52,7 +52,7 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="text-center mb-10">
           <Link href="/" className="inline-block">
-            <div className="font-display text-3xl text-andean-black italic">Aramayus</div>
+            <div className="font-heading font-semibold tracking-[0.04em] text-3xl text-andean-black">Aramayus</div>
             <div className="text-xs tracking-[4px] text-inca-gold uppercase font-sans mt-0.5">Art Textil Andino</div>
           </Link>
         </div>
@@ -60,7 +60,7 @@ export default function LoginPage() {
         {/* Card */}
         <div className="bg-white border border-gray-200 rounded-sm shadow-lg p-8">
           <div className="mb-8">
-            <h1 className="text-xl font-display text-andean-black">Iniciar Sesión</h1>
+            <h1 className="text-xl font-heading text-andean-black">Iniciar Sesión</h1>
             <p className="text-sm text-gray-500 mt-1">Accede a tu cuenta para continuar</p>
           </div>
 

@@ -266,7 +266,7 @@ export default function EditarProductoPage() {
           <ArrowLeft className="w-4 h-4" />
         </Link>
         <div>
-          <h1 className="text-2xl font-display text-andean-black">
+          <h1 className="text-2xl font-heading text-andean-black">
             Editar Producto
           </h1>
           <p className="text-sm text-gray-500 mt-1">{formData.name}</p>

@@ -12,15 +12,59 @@
     --color-purple: #7B5EA7;
     --color-cream: #F5F0E8;
     --header-height: 4.25rem;
+
+    /* Sistema tipográfico global centralizado (inspirado en Amano Yarns) */
+    --font-display: var(--font-amatic-sc), 'Amatic SC', sans-serif;
+    --font-heading: var(--font-montserrat), 'Montserrat', system-ui, -apple-system, sans-serif;
+    --font-body: var(--font-montserrat), 'Montserrat', system-ui, -apple-system, sans-serif;
+    --font-sans: var(--font-body);
+
+    /* Pesos tipográficos */
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Escala tipográfica fluida responsive */
+    --text-display-hero: clamp(2.4rem, 4.8vw + 0.5rem, 5rem);
+    --text-heading-hero: clamp(2rem, 3.8vw + 0.5rem, 3.75rem);
+    --text-heading-section: clamp(1.5rem, 2vw + 0.65rem, 2.35rem);
+    --text-heading-card: clamp(1.0625rem, 0.55vw + 0.9rem, 1.25rem);
+    --text-body: clamp(0.9375rem, 0.18vw + 0.88rem, 1rem);
+    --text-small: 0.875rem;
+    --text-caption: 0.75rem;
+    --text-eyebrow: 0.6875rem;
+    --text-button: 0.75rem;
+
+    /* Alturas de línea */
+    --leading-display: 1;
+    --leading-heading: 1.18;
+    --leading-snug: 1.35;
+    --leading-body: 1.65;
+    --leading-relaxed: 1.75;
+
+    /* Espaciado entre caracteres */
+    --tracking-display: 0.04em;
+    --tracking-heading: -0.015em;
+    --tracking-body: 0em;
+    --tracking-button: 0.14em;
+    --tracking-eyebrow: 0.2em;
   }
 
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    font-family: var(--font-body);
   }
 
   body {
     @apply bg-wool-cream text-andean-black font-sans antialiased selection:bg-inca-gold/25 selection:text-andean-black;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-body);
     overflow-x: clip;
     min-height: 100dvh;
     display: flex;
@@ -29,8 +73,12 @@
 
   h1,
   h2,
-  h3 {
-    @apply font-display tracking-tight;
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
   }
 
   :focus-visible {
@@ -54,31 +102,69 @@
     padding-inline: clamp(1rem, 2.5vw, 2rem);
   }
 
-  /* Tipografía fluida */
+  /* Tipografía fluida centralizada */
+  .heading-artisan {
+    font-family: var(--font-display);
+    font-size: var(--text-display-hero);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
   .heading-hero {
-    font-size: clamp(2.15rem, 5vw + 0.5rem, 4.75rem);
-    line-height: 1.06;
+    font-family: var(--font-heading);
+    font-size: var(--text-heading-hero);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
   }
 
   .heading-section {
-    font-size: clamp(1.75rem, 2.4vw + 0.75rem, 2.75rem);
-    line-height: 1.15;
+    font-family: var(--font-heading);
+    font-size: var(--text-heading-section);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .price-text {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-inca-gold text-andean-black px-6 py-3 min-h-[44px] text-xs tracking-[0.16em] uppercase font-semibold rounded-sm hover:bg-[#b57808] active:scale-[0.99] transition-all;
+    @apply inline-flex items-center justify-center gap-2 bg-inca-gold text-andean-black px-6 py-3 min-h-[44px] uppercase rounded-sm hover:bg-[#b57808] active:scale-[0.99] transition-all;
+    font-family: var(--font-heading);
+    font-size: var(--text-button);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-button);
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 bg-transparent text-wool-cream border border-wool-cream/45 px-6 py-3 min-h-[44px] text-xs tracking-[0.16em] uppercase font-medium rounded-sm hover:border-inca-gold hover:text-inca-gold transition-all;
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-wool-cream border border-wool-cream/45 px-6 py-3 min-h-[44px] uppercase rounded-sm hover:border-inca-gold hover:text-inca-gold transition-all;
+    font-family: var(--font-heading);
+    font-size: var(--text-button);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-button);
   }
 
   .btn-dark {
-    @apply inline-flex items-center justify-center gap-2 bg-andean-black text-wool-cream px-6 py-3 min-h-[44px] text-xs tracking-[0.16em] uppercase font-semibold rounded-sm hover:bg-wiphala-red active:scale-[0.99] transition-all;
+    @apply inline-flex items-center justify-center gap-2 bg-andean-black text-wool-cream px-6 py-3 min-h-[44px] uppercase rounded-sm hover:bg-wiphala-red active:scale-[0.99] transition-all;
+    font-family: var(--font-heading);
+    font-size: var(--text-button);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-button);
   }
 
   .btn-outline-dark {
-    @apply inline-flex items-center justify-center gap-2 bg-transparent text-andean-black border border-andean-black/30 px-6 py-3 min-h-[44px] text-xs tracking-[0.16em] uppercase font-semibold rounded-sm hover:border-andean-black hover:bg-andean-black hover:text-wool-cream transition-all;
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-andean-black border border-andean-black/30 px-6 py-3 min-h-[44px] uppercase rounded-sm hover:border-andean-black hover:bg-andean-black hover:text-wool-cream transition-all;
+    font-family: var(--font-heading);
+    font-size: var(--text-button);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-button);
   }
 
   .andean-divider {
@@ -86,7 +172,11 @@
   }
 
   .section-eyebrow {
-    @apply text-inca-gold-dark text-[11px] font-semibold tracking-[0.24em] uppercase mb-2.5;
+    @apply text-inca-gold-dark uppercase mb-2.5;
+    font-family: var(--font-heading);
+    font-size: var(--text-eyebrow);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-eyebrow);
   }
 
   .card {

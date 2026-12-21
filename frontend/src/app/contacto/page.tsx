@@ -37,7 +37,7 @@ export default function ContactoPage() {
 
         <div className="text-center max-w-2xl mx-auto mb-12 lg:mb-16">
           <p className="section-eyebrow">Estamos para ti</p>
-          <h1 className="heading-section font-display text-andean-black mb-3">
+          <h1 className="heading-section font-heading text-andean-black mb-3">
             Contacto
           </h1>
           <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
@@ -49,7 +49,7 @@ export default function ContactoPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Formulario accesible */}
           <div className="lg:col-span-7 bg-white p-6 sm:p-8 lg:p-10 rounded-sm shadow-sm border border-warm-stone">
-            <h2 className="text-2xl font-display text-andean-black mb-6">
+            <h2 className="text-2xl font-heading text-andean-black mb-6">
               Envíanos un mensaje
             </h2>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -158,7 +158,7 @@ export default function ContactoPage() {
           {/* Información de contacto */}
           <aside className="lg:col-span-5 space-y-6 bg-white p-6 sm:p-8 rounded-sm border border-warm-stone shadow-sm">
             <div>
-              <h2 className="text-2xl font-display text-andean-black mb-3">
+              <h2 className="text-2xl font-heading text-andean-black mb-3">
                 Información
               </h2>
               <p className="text-stone-600 text-sm leading-relaxed">

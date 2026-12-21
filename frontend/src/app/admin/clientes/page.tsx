@@ -42,7 +42,7 @@ export default function ClientesPage() {
     <div className="space-y-6 pb-12">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-display text-andean-black">Clientes</h1>
+          <h1 className="text-2xl font-heading text-andean-black">Clientes</h1>
           <p className="text-sm text-gray-500 mt-1">Directorio de clientes registrados en la tienda.</p>
         </div>
         <div className="px-4 py-2 bg-white border border-gray-200 rounded-sm text-sm text-gray-600 font-medium">
@@ -84,7 +84,7 @@ export default function ClientesPage() {
                   <tr key={customer.id} className="hover:bg-gray-50/50 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-inca-gold/10 text-inca-gold flex items-center justify-center font-bold font-display border border-inca-gold/20 shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-inca-gold/10 text-inca-gold flex items-center justify-center font-bold font-heading border border-inca-gold/20 shrink-0">
                           {customer.name.charAt(0).toUpperCase()}
                         </div>
                         <div>

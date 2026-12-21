@@ -318,7 +318,7 @@ export function VirtualFittingRoom({ product }: FittingRoomProps) {
           <p className="text-[10px] tracking-widest uppercase text-inca-gold font-semibold mb-1">
             {product.category}
           </p>
-          <h1 className="font-display text-2xl leading-tight text-andean-black mb-2">
+          <h1 className="font-heading text-2xl leading-tight text-andean-black mb-2">
             {product.name}
           </h1>
           <p className="text-xl font-bold text-andean-black mb-4">

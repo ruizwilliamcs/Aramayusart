@@ -60,7 +60,7 @@ export default function PerfilPage() {
 
   return (
     <div>
-      <h2 className="text-2xl font-display text-andean-black mb-6">Mi Perfil</h2>
+      <h2 className="text-2xl font-heading text-andean-black mb-6">Mi Perfil</h2>
       
       <form onSubmit={handleSubmit} className="space-y-6 max-w-lg">
         <div>

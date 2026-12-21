@@ -32,7 +32,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <h1 className="text-2xl font-display text-andean-black flex items-center gap-2">
+        <h1 className="text-2xl font-heading text-andean-black flex items-center gap-2">
           Dashboard
         </h1>
         <p className="text-sm text-gray-500 mt-1">Bienvenido de vuelta, aquí tienes el resumen de tu tienda.</p>

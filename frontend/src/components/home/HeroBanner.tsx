@@ -72,7 +72,7 @@ export function HeroBanner() {
             Cusco, Perú · Más de 20 años de arte textil en los Andes
           </p>
 
-          <h1 className="heading-hero font-display text-wool-cream mb-6 max-w-2xl mx-auto lg:mx-0">
+          <h1 className="heading-hero font-heading text-wool-cream mb-6 max-w-2xl mx-auto lg:mx-0">
             Arte que viste,
             <br />
             <em className="text-inca-gold not-italic lg:italic">
@@ -109,7 +109,7 @@ export function HeroBanner() {
               ['5', 'Piezas de colección'],
             ].map(([num, label]) => (
               <div key={label} className="text-center lg:text-left">
-                <div className="font-display text-2xl sm:text-3xl text-inca-gold">
+                <div className="font-heading text-2xl sm:text-3xl text-inca-gold">
                   {num}
                 </div>
                 <div className="mt-1 text-[10px] uppercase tracking-[0.18em] text-wool-cream/65">
@@ -139,7 +139,7 @@ export function HeroBanner() {
                 <p className="text-[10px] uppercase tracking-[0.2em] text-inca-gold">
                   100% Baby Alpaca
                 </p>
-                <p className="font-display text-base text-wool-cream">
+                <p className="font-heading text-base text-wool-cream">
                   Ruana Mod Tocapu
                 </p>
               </div>
@@ -163,7 +163,7 @@ export function HeroBanner() {
                 <p className="text-[10px] uppercase tracking-[0.2em] text-inca-gold">
                   Tejida a mano
                 </p>
-                <p className="font-display text-base text-wool-cream">
+                <p className="font-heading text-base text-wool-cream">
                   Chompa Mod Milano
                 </p>
               </div>

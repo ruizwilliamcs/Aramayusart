@@ -51,7 +51,7 @@ export function Aside({
           <div className="flex items-center justify-between px-5 py-4 border-b border-warm-stone/80 bg-wool-cream/50">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="w-4 h-4 text-inca-gold-dark" aria-hidden="true" />
-              <h2 className="font-display text-base font-semibold text-andean-black tracking-wide">
+              <h2 className="font-heading text-base font-semibold text-andean-black tracking-wide">
                 {title}
               </h2>
             </div>
@@ -80,7 +80,7 @@ export function Aside({
             <div className="flex items-center justify-between px-5 py-4 border-b border-warm-stone bg-wool-cream/60">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-inca-gold-dark" aria-hidden="true" />
-                <h2 className="font-display text-base font-semibold text-andean-black">
+                <h2 className="font-heading text-base font-semibold text-andean-black">
                   {title}
                 </h2>
               </div>

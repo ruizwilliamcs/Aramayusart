@@ -71,7 +71,7 @@ export default function PedidosPage() {
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <h1 className="text-2xl font-display text-andean-black">Pedidos</h1>
+        <h1 className="text-2xl font-heading text-andean-black">Pedidos</h1>
         <p className="text-sm text-gray-500 mt-1">Gestiona los pedidos de tus clientes y actualiza su estado de envío.</p>
       </div>
 

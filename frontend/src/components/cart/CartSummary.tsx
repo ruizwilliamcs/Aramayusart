@@ -23,7 +23,7 @@ export function CartSummary() {
   return (
     <aside aria-label="Resumen del pedido" className="card h-fit lg:sticky lg:top-24">
       <div className="p-4 sm:p-5 border-b border-warm-stone/80 bg-wool-cream/40">
-        <h2 className="font-display text-lg font-semibold text-andean-black">
+        <h2 className="font-heading text-lg font-semibold text-andean-black">
           Resumen del pedido
         </h2>
       </div>
@@ -50,7 +50,7 @@ export function CartSummary() {
 
         <div className="border-t border-warm-stone pt-3.5 flex justify-between items-baseline">
           <span className="font-semibold text-andean-black">Total</span>
-          <span className="font-display text-2xl font-bold text-andean-black">
+          <span className="price-text text-2xl font-bold text-andean-black">
             {formatPrice(total, 'USD')}
           </span>
         </div>

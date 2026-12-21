@@ -80,10 +80,10 @@ export function Footer() {
           {/* Identidad de Marca */}
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="inline-block">
-              <span className="font-display text-2xl sm:text-3xl text-inca-gold italic block">
+              <span className="font-heading font-semibold tracking-[0.04em] text-2xl sm:text-3xl text-inca-gold block">
                 Aramayus Art
               </span>
-              <span className="text-[10px] tracking-[0.26em] uppercase text-wool-cream/65 font-sans">
+              <span className="text-[10px] tracking-[0.24em] uppercase text-wool-cream/65 font-sans">
                 Textil Artesanal Andino · Cusco, Perú
               </span>
             </Link>

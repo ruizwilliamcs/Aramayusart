@@ -39,7 +39,7 @@ export default function ConfiguracionPage() {
   return (
     <div className="max-w-4xl space-y-6 pb-12">
       <div>
-        <h1 className="text-2xl font-display text-andean-black">Configuración</h1>
+        <h1 className="text-2xl font-heading text-andean-black">Configuración</h1>
         <p className="text-sm text-gray-500 mt-1">Ajustes generales, envíos y preferencias de la tienda.</p>
       </div>
 

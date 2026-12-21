@@ -50,7 +50,7 @@ export function Testimonials() {
           <p className="section-eyebrow">Lo que dicen</p>
           <h2
             id="testimonials-heading"
-            className="heading-section font-display text-andean-black"
+            className="heading-section font-heading text-andean-black"
           >
             Clientes satisfechos
           </h2>
@@ -70,7 +70,7 @@ export function Testimonials() {
                 >
                   ★★★★★
                 </div>
-                <p className="font-display italic text-base leading-relaxed text-stone-700 mb-5">
+                <p className="font-sans italic text-[15px] leading-relaxed text-stone-700 mb-5">
                   &ldquo;{t.text}&rdquo;
                 </p>
               </div>

@@ -200,7 +200,7 @@ export function ProductDetails({
                 )}
               </div>
 
-              <h1 className="font-display text-2xl sm:text-3xl xl:text-4xl text-andean-black leading-tight mb-2">
+              <h1 className="font-heading font-semibold text-2xl sm:text-3xl xl:text-4xl text-andean-black leading-tight mb-2">
                 {product.name}
               </h1>
 
@@ -214,7 +214,7 @@ export function ProductDetails({
             {/* Precio y disponibilidad */}
             <div className="flex flex-wrap items-baseline justify-between gap-3 pb-5 border-b border-warm-stone/80">
               <div className="flex items-baseline gap-3">
-                <span className="text-3xl font-bold text-andean-black">
+                <span className="price-text text-3xl font-bold text-andean-black">
                   {formatPrice(product.price, product.currency)}
                 </span>
                 <span className="text-xs text-stone-400 uppercase tracking-wider">
@@ -464,7 +464,7 @@ export function ProductDetails({
           <div className="lg:col-span-7 bg-white border border-warm-stone rounded-sm p-6 sm:p-8 space-y-6">
             <div>
               <p className="section-eyebrow">Detalle de la prenda</p>
-              <h2 className="font-display text-2xl text-andean-black mb-4">
+              <h2 className="font-heading text-2xl text-andean-black mb-4">
                 Descripción e Inspiración
               </h2>
               <div className="space-y-3 text-sm sm:text-base text-stone-700 leading-relaxed">
@@ -491,7 +491,7 @@ export function ProductDetails({
 
             {product.features && product.features.length > 0 && (
               <div>
-                <h3 className="font-display text-lg text-andean-black mb-3">
+                <h3 className="font-heading text-lg text-andean-black mb-3">
                   Características del producto
                 </h3>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -515,7 +515,7 @@ export function ProductDetails({
           {/* Tabla de especificaciones y acordeones */}
           <div className="lg:col-span-5 bg-white border border-warm-stone rounded-sm p-6 sm:p-8">
             <p className="section-eyebrow">Ficha técnica</p>
-            <h2 className="font-display text-2xl text-andean-black mb-4">
+            <h2 className="font-heading text-2xl text-andean-black mb-4">
               Especificaciones
             </h2>
 
@@ -592,7 +592,7 @@ export function ProductDetails({
                 <p className="section-eyebrow">Completa tu colección</p>
                 <h2
                   id="related-heading"
-                  className="heading-section font-display text-andean-black"
+                  className="heading-section font-heading text-andean-black"
                 >
                   Otras prendas de Aramayus Art
                 </h2>
@@ -629,7 +629,7 @@ export function ProductDetails({
           />
           <div className="relative z-10 bg-white border border-warm-stone rounded-sm max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-warm-stone/80 pb-3">
-              <h3 className="font-display text-xl text-andean-black">
+              <h3 className="font-heading text-xl text-andean-black">
                 Guía de tallas — {product.name}
               </h3>
               <button

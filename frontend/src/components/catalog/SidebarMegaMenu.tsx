@@ -33,7 +33,7 @@ export function SidebarMegaMenu() {
       <div className="bg-white border border-gray-200 rounded-sm py-4 sticky top-24">
         <div className="flex items-center gap-2 px-5 pb-4 border-b border-gray-100 mb-2">
           <SlidersHorizontal className="w-4 h-4 text-andean-black" />
-          <h3 className="text-sm font-display uppercase tracking-widest text-andean-black">
+          <h3 className="text-sm font-heading uppercase tracking-widest text-andean-black">
             Filtros
           </h3>
         </div>

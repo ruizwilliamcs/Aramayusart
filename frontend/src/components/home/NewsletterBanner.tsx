@@ -24,7 +24,7 @@ export function NewsletterBanner() {
         </p>
         <h2
           id="newsletter-heading"
-          className="font-display text-3xl sm:text-4xl text-wool-cream mb-3 leading-tight"
+          className="font-heading text-3xl sm:text-4xl text-wool-cream mb-3 leading-tight"
         >
           Sé el primero en conocer las nuevas colecciones
         </h2>

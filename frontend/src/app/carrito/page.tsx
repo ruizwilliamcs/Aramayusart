@@ -20,7 +20,7 @@ export default function CarritoPage() {
           className="mb-4"
           includeSchema={false}
         />
-        <h1 className="heading-section font-display text-andean-black mb-8">
+        <h1 className="heading-section font-heading text-andean-black mb-8">
           Tu Carrito de Compras
         </h1>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">

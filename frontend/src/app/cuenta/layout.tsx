@@ -26,7 +26,7 @@ export default function CuentaLayout({ children }: { children: React.ReactNode }
     <div className="min-h-screen bg-wool-cream pt-24 pb-16">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="mb-8">
-          <h1 className="text-3xl font-display text-andean-black">Mi Cuenta</h1>
+          <h1 className="text-3xl font-heading text-andean-black">Mi Cuenta</h1>
           {user && <p className="text-gray-500 mt-2">¡Hola, {user.name}!</p>}
         </div>
 

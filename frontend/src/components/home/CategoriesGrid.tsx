@@ -35,7 +35,7 @@ export function CategoriesGrid() {
           <p className="section-eyebrow">Explora por categoría</p>
           <h2
             id="categories-heading"
-            className="heading-section font-display text-andean-black"
+            className="heading-section font-heading text-andean-black"
           >
             Líneas de Colección
           </h2>
@@ -65,7 +65,7 @@ export function CategoriesGrid() {
                     <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-inca-gold mb-1">
                       {count} {count === 1 ? 'prenda' : 'prendas'}
                     </p>
-                    <h3 className="font-display text-2xl sm:text-3xl text-wool-cream mb-1">
+                    <h3 className="font-heading text-2xl sm:text-3xl text-wool-cream mb-1">
                       {cat.name}
                     </h3>
                     <p className="text-xs text-wool-cream/75 leading-relaxed">

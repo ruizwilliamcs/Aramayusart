@@ -35,7 +35,7 @@ export function AdminSidebar() {
   return (
     <aside className="w-52 bg-andean-black flex flex-col flex-shrink-0">
       <div className="p-4 border-b border-wool-cream/8">
-        <div className="font-display text-lg text-inca-gold italic">Aramayus Art</div>
+        <div className="font-heading font-semibold tracking-[0.04em] text-lg text-inca-gold">Aramayus Art</div>
         <div className="text-wool-cream/30 text-[9px] tracking-widest uppercase font-sans">Panel Admin</div>
         <span className="inline-block mt-1 bg-wiphala-red/25 border border-wiphala-red/35 text-red-100 text-[9px] px-2 py-0.5 rounded-sm tracking-wide">ADMIN</span>
       </div>

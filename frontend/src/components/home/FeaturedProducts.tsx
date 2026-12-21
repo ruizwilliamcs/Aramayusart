@@ -17,7 +17,7 @@ export function FeaturedProducts() {
             <p className="section-eyebrow">Colección Oficial Aramayus Art</p>
             <h2
               id="featured-heading"
-              className="heading-section font-display text-andean-black"
+              className="heading-section font-heading text-andean-black"
             >
               Nuestras Cinco Prendas Exclusivas
             </h2>

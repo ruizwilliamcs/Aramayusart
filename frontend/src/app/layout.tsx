@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Playfair_Display, Inter } from 'next/font/google'
+import { Amatic_SC, Montserrat } from 'next/font/google'
 import '../styles/globals.css'
 import { ConditionalShell } from '@components/layout/ConditionalShell'
 import { Providers } from './providers'
@@ -7,19 +7,30 @@ import { Toaster } from 'react-hot-toast'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aramayusart.com'
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
+/**
+ * Sistema tipográfico global inspirado en Amano Yarns:
+ * - Montserrat (variable WOFF2): fuente principal de toda la interfaz, encabezados
+ *   comerciales, navegación, catálogo, precios, descripciones, botones y footer.
+ * - Amatic SC (WOFF2 peso 700): fuente display artesanal para titulares editoriales
+ *   de gran formato (banners principales y cabecera editorial).
+ * Ambas se alojan localmente en tiempo de compilación vía next/font (licencia SIL OFL).
+ */
+const montserrat = Montserrat({
+  subsets: ['latin', 'latin-ext'],
   style: ['normal', 'italic'],
-  variable: '--font-display',
+  variable: '--font-montserrat',
   display: 'swap',
+  preload: true,
+  fallback: ['system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
 })
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-sans',
+const amaticSC = Amatic_SC({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['700'],
+  variable: '--font-amatic-sc',
   display: 'swap',
+  preload: true,
+  fallback: ['Montserrat', 'system-ui', 'sans-serif'],
 })
 
 export const metadata: Metadata = {
@@ -99,7 +110,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="es" className={`${montserrat.variable} ${amaticSC.variable}`}>
       <body>
         <script
           type="application/ld+json"

@@ -173,11 +173,11 @@ export function Header({ onOpenSidebar }: HeaderProps) {
 
           <Link
             href="/"
-            className="font-display text-xl sm:text-2xl text-inca-gold italic leading-none flex flex-col focus-visible:outline-inca-gold"
+            className="font-heading font-semibold text-xl sm:text-2xl text-inca-gold tracking-[0.04em] leading-none flex flex-col focus-visible:outline-inca-gold"
             aria-label="Aramayus Art — Ir al inicio"
           >
             <span>Aramayus</span>
-            <span className="text-wool-cream/90 not-italic text-[9px] tracking-[0.28em] font-sans font-light uppercase mt-0.5">
+            <span className="text-wool-cream/90 text-[9px] tracking-[0.26em] font-sans font-light uppercase mt-1">
               Art Textil Andino
             </span>
           </Link>
@@ -198,10 +198,10 @@ export function Header({ onOpenSidebar }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-1 text-xs tracking-[0.18em] uppercase transition-colors ${
+                className={`relative py-1 text-xs tracking-[0.16em] uppercase transition-colors ${
                   isActive
                     ? 'text-inca-gold font-semibold'
-                    : 'text-wool-cream/80 hover:text-inca-gold'
+                    : 'text-wool-cream/85 font-medium hover:text-inca-gold'
                 }`}
               >
                 {item.label}

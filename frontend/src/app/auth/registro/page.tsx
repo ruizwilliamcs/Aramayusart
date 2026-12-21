@@ -83,7 +83,7 @@ export default function RegistroPage() {
         {/* Logo */}
         <div className="text-center mb-10">
           <Link href="/" className="inline-block">
-            <div className="font-display text-3xl text-andean-black italic">Aramayus</div>
+            <div className="font-heading font-semibold tracking-[0.04em] text-3xl text-andean-black">Aramayus</div>
             <div className="text-xs tracking-[4px] text-inca-gold uppercase font-sans mt-0.5">Art Textil Andino</div>
           </Link>
         </div>
@@ -92,13 +92,13 @@ export default function RegistroPage() {
           {success ? (
             <div className="text-center py-8">
               <CheckCircle2 className="w-14 h-14 text-green-500 mx-auto mb-4" />
-              <h2 className="text-lg font-display text-andean-black">¡Cuenta creada!</h2>
+              <h2 className="text-lg font-heading text-andean-black">¡Cuenta creada!</h2>
               <p className="text-sm text-gray-500 mt-2">Redirigiendo a tu perfil...</p>
             </div>
           ) : (
             <>
               <div className="mb-8">
-                <h1 className="text-xl font-display text-andean-black">Crear una cuenta</h1>
+                <h1 className="text-xl font-heading text-andean-black">Crear una cuenta</h1>
                 <p className="text-sm text-gray-500 mt-1">Únete a la familia Aramayus Art</p>
               </div>
 

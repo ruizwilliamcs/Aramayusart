@@ -127,7 +127,7 @@ export default function CheckoutPage() {
   return (
     <div className="min-h-screen bg-wool-cream pt-24 pb-16">
       <div className="container mx-auto px-4 max-w-6xl">
-        <h1 className="text-3xl font-display text-andean-black mb-8">Finalizar Compra</h1>
+        <h1 className="text-3xl font-heading text-andean-black mb-8">Finalizar Compra</h1>
 
         {error && (
           <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 rounded-sm">
@@ -142,7 +142,7 @@ export default function CheckoutPage() {
           <div className="flex-1 space-y-8">
             {/* 1. Envío */}
             <section className="bg-white p-6 md:p-8 rounded-sm shadow-sm border border-gray-200">
-              <h2 className="text-lg font-display text-andean-black mb-6 flex items-center gap-2">
+              <h2 className="text-lg font-heading text-andean-black mb-6 flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-inca-gold" />
                 Dirección de Envío
               </h2>
@@ -198,7 +198,7 @@ export default function CheckoutPage() {
 
             {/* 2. Pago (Simulado) */}
             <section className="bg-white p-6 md:p-8 rounded-sm shadow-sm border border-gray-200">
-              <h2 className="text-lg font-display text-andean-black mb-6 flex items-center gap-2">
+              <h2 className="text-lg font-heading text-andean-black mb-6 flex items-center gap-2">
                 <CreditCard className="w-5 h-5 text-inca-gold" />
                 Método de Pago
               </h2>
@@ -251,7 +251,7 @@ export default function CheckoutPage() {
 
           <aside className="w-full lg:w-96 shrink-0">
             <div className="bg-white border border-gray-200 rounded-sm shadow-sm p-6 sticky top-24">
-              <h3 className="text-lg font-display text-andean-black mb-4">Resumen del Pedido</h3>
+              <h3 className="text-lg font-heading text-andean-black mb-4">Resumen del Pedido</h3>
               
               <div className="space-y-4 mb-6 max-h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
                 {items.map((item, idx) => (

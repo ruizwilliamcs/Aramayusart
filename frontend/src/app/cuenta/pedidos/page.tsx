@@ -65,7 +65,7 @@ export default function PedidosPage() {
 
   return (
     <div>
-      <h2 className="text-2xl font-display text-andean-black mb-6">Mis Pedidos</h2>
+      <h2 className="text-2xl font-heading text-andean-black mb-6">Mis Pedidos</h2>
       
       {orders.length === 0 ? (
         <div className="text-center py-16 bg-gray-50 border border-gray-100 rounded-sm">

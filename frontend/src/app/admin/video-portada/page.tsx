@@ -102,7 +102,7 @@ export default function VideoPortadaPage() {
             <Film className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-display text-andean-black">
+            <h1 className="text-2xl font-heading text-andean-black">
               Video de portada
             </h1>
             <p className="mt-1 text-sm text-gray-500">

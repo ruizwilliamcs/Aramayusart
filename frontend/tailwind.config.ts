@@ -27,8 +27,9 @@ const config: Config = {
         'warm-stone': '#E8E0D2',
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Playfair Display', 'Georgia', 'serif'],
-        sans: ['var(--font-sans)', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Amatic SC', 'sans-serif'],
+        heading: ['var(--font-heading)', 'Montserrat', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-body)', 'Montserrat', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
         'andean-pattern':
