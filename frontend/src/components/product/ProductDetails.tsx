@@ -22,12 +22,12 @@ import {
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import type { Product } from '@/types/product'
-import { formatPrice } from '@/data/products'
 import { ENABLE_VIRTUAL_TRY_ON } from '@/config/features'
 import { useCartStore } from '@store/cartStore'
 import { useWishlistStore } from '@store/wishlistStore'
 import { ProductGallery } from '@components/product/ProductGallery'
 import { ProductCard } from '@components/shared/ProductCard'
+import { ProductPrice } from '@components/shared/ProductPrice'
 import { Breadcrumbs } from '@components/shared/Breadcrumbs'
 
 interface ProductDetailsProps {
@@ -181,7 +181,6 @@ export function ProductDetails({
             <ProductGallery
               productName={product.name}
               images={galleryImages}
-              badge={product.material}
             />
           </div>
 
@@ -212,15 +211,14 @@ export function ProductDetails({
             </div>
 
             {/* Precio y disponibilidad */}
-            <div className="flex flex-wrap items-baseline justify-between gap-3 pb-5 border-b border-warm-stone/80">
-              <div className="flex items-baseline gap-3">
-                <span className="price-text text-3xl font-bold text-andean-black">
-                  {formatPrice(product.price, product.currency)}
-                </span>
-                <span className="text-xs text-stone-400 uppercase tracking-wider">
-                  {product.currency || 'USD'}
-                </span>
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-warm-stone/80">
+              <ProductPrice
+                product={product}
+                size="lg"
+                showBadge
+                showLabels
+                showCurrencyCode
+              />
               {product.availabilityText && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-coca-green bg-coca-green/10 px-2.5 py-1 rounded-sm">
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />

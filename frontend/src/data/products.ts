@@ -1,4 +1,5 @@
 import type { Product, ReturnPolicySection } from '@/types/product'
+import { formatCurrency } from '@/lib/pricing'
 
 /**
  * Política de envíos y devoluciones oficial extraída textualmente
@@ -73,6 +74,8 @@ export const PRODUCTS: Product[] = [
     model: 'chompa-mod-milano',
     category: 'Chompas',
     price: 160,
+    originalPrice: null,
+    discountEnabled: false,
     currency: 'USD',
     subtitle: 'Alpaca pura diseño exclusivo cuello cuadrado, confort y estilo atemporal.',
     shortDescription:
@@ -171,6 +174,8 @@ export const PRODUCTS: Product[] = [
     model: 'ruana-mod-luna',
     category: 'Ruanas',
     price: 145,
+    originalPrice: null,
+    discountEnabled: false,
     currency: 'USD',
     subtitle: 'Ruana en punto jacquard colores clásicos en mezcla de alpaca 50%, 45% acrílico y 5% algodón.',
     shortDescription:
@@ -270,6 +275,8 @@ export const PRODUCTS: Product[] = [
     model: 'ruana-mod-tocapu',
     category: 'Ruanas',
     price: 160,
+    originalPrice: null,
+    discountEnabled: false,
     currency: 'USD',
     subtitle: 'Ruana en punto jacquard colores clásicos en 100% Baby Alpaca.',
     shortDescription:
@@ -365,6 +372,8 @@ export const PRODUCTS: Product[] = [
     model: 'ruana-mod-tocapu-tierra',
     category: 'Ruanas',
     price: 160,
+    originalPrice: null,
+    discountEnabled: false,
     currency: 'USD',
     subtitle: 'Ruana en punto jacquard en tonos tierra, 100% Baby Alpaca.',
     shortDescription:
@@ -453,6 +462,8 @@ export const PRODUCTS: Product[] = [
     model: 'gorra-doble-cara',
     category: 'Accesorios',
     price: 45,
+    originalPrice: null,
+    discountEnabled: false,
     currency: 'USD',
     subtitle: 'Gorras 100% Baby Alpaca — tejido en punto trenzas y basta acanalada.',
     shortDescription:
@@ -554,11 +565,46 @@ export const PRODUCTS: Product[] = [
   },
 ]
 
+/**
+ * Referencia editable de promociones comerciales activas en las 5 prendas oficiales.
+ * Cada prenda conserva intacto su precio actual vigente (`price`) y permite activar/desactivar
+ * individualmente su promoción mediante `discountEnabled` y editar `originalPrice`.
+ */
+export const PROPOSED_PRODUCT_PROMOTIONS: Record<
+  string,
+  { proposedOriginalPrice: number; currency: 'USD' | 'PEN'; note: string }
+> = {
+  'chompa-mod-milano': {
+    proposedOriginalPrice: 200,
+    currency: 'USD',
+    note: 'Precio anterior estimado activo (-20% automático sobre US$ 160.00)',
+  },
+  'ruana-mod-luna': {
+    proposedOriginalPrice: 170,
+    currency: 'USD',
+    note: 'Precio anterior estimado activo (-15% automático sobre US$ 145.00)',
+  },
+  'ruana-mod-tocapu': {
+    proposedOriginalPrice: 190,
+    currency: 'USD',
+    note: 'Precio anterior estimado activo (-16% automático sobre US$ 160.00)',
+  },
+  'ruana-mod-tocapu-tierra': {
+    proposedOriginalPrice: 195,
+    currency: 'USD',
+    note: 'Precio anterior estimado activo (-18% automático sobre US$ 160.00)',
+  },
+  'gorra-doble-cara': {
+    proposedOriginalPrice: 55,
+    currency: 'USD',
+    note: 'Precio anterior estimado activo (-18% automático sobre US$ 45.00)',
+  },
+}
+
 export const OFFICIAL_PRODUCT_IDS = new Set(PRODUCTS.map((p) => p.id))
 
 export function formatPrice(price: number, currency: 'USD' | 'PEN' = 'USD'): string {
-  const symbol = currency === 'PEN' ? 'S/' : 'US$'
-  return `${symbol} ${price.toFixed(2)}`
+  return formatCurrency(price, currency)
 }
 
 export function getRelatedProducts(currentProductId: string): Product[] {

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, UploadCloud, Save, Plus, X, Trash2 } from "lucide-react";
 import {categoriesApi, productsApi } from "@/services/api";
+import { calculateDiscountPercentage } from "@/lib/pricing";
 
 const PRESET_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "Único"];
 const PRESET_COLORS = [
@@ -70,6 +71,7 @@ export default function NuevoProductoPage() {
     category: "",
     price: "",
     original_price: "",
+    discount_enabled: false,
     description: "",
     material: "",
     weight: "",
@@ -632,7 +634,7 @@ export default function NuevoProductoPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">
-                  Precio Original (tachado)
+                  Precio anterior / regular (tachado)
                 </label>
                 <input
                   type="number"
@@ -641,10 +643,37 @@ export default function NuevoProductoPage() {
                   name="original_price"
                   value={formData.original_price}
                   onChange={handleInputChange}
-                  className="input-base w-full text-gray-400"
+                  className="input-base w-full text-gray-500"
                   placeholder="0.00"
                 />
+                {(() => {
+                  const pct = calculateDiscountPercentage(
+                    formData.original_price ? Number(formData.original_price) : null,
+                    Number(formData.price),
+                    formData.discount_enabled,
+                  );
+                  if (pct !== null) {
+                    return (
+                      <p className="text-[11px] text-wiphala-red font-medium mt-1">
+                        Descuento calculado automáticamente: -{pct}%
+                      </p>
+                    );
+                  }
+                  return null;
+                })()}
               </div>
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="discount_enabled"
+                  checked={formData.discount_enabled}
+                  onChange={handleInputChange}
+                  className="rounded border-gray-300 text-inca-gold focus:ring-inca-gold"
+                />
+                <span className="text-xs font-medium text-gray-700">
+                  Activar promoción (mostrar descuento)
+                </span>
+              </label>
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">
                   Categoría <span className="text-red-500">*</span>

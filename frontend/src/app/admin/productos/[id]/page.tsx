@@ -4,6 +4,7 @@ import { useRouter, useParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, UploadCloud, Save, Plus, X, Trash2 } from "lucide-react";
 import { productsApi } from "@/services/api";
+import { calculateDiscountPercentage } from "@/lib/pricing";
 
 const PRESET_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "Único"];
 const PRESET_COLORS = [
@@ -38,6 +39,7 @@ export default function EditarProductoPage() {
     category: "",
     price: "",
     original_price: "",
+    discount_enabled: false,
     description: "",
     material: "",
     weight: "",
@@ -66,6 +68,9 @@ export default function EditarProductoPage() {
           category: data.category || "",
           price: data.price || "",
           original_price: data.originalPrice || data.original_price || "",
+          discount_enabled: Boolean(
+            data.discountEnabled ?? data.discount_enabled ?? false,
+          ),
           description: data.description || "",
           material: data.material || "",
           weight: data.weight || "",
@@ -681,7 +686,7 @@ export default function EditarProductoPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">
-                  Precio Original (tachado)
+                  Precio anterior / regular (tachado)
                 </label>
                 <input
                   type="number"
@@ -690,9 +695,48 @@ export default function EditarProductoPage() {
                   name="original_price"
                   value={formData.original_price}
                   onChange={handleInputChange}
-                  className="input-base w-full text-gray-400"
+                  className="input-base w-full text-gray-500"
+                  placeholder="Opcional (ej. 190.00)"
                 />
+                {(() => {
+                  const pct = calculateDiscountPercentage(
+                    formData.original_price ? Number(formData.original_price) : null,
+                    Number(formData.price),
+                    formData.discount_enabled,
+                  );
+                  if (pct !== null) {
+                    return (
+                      <p className="text-[11px] text-wiphala-red font-medium mt-1">
+                        Descuento calculado automáticamente: -{pct}%
+                      </p>
+                    );
+                  }
+                  if (
+                    formData.discount_enabled &&
+                    formData.original_price &&
+                    Number(formData.original_price) <= Number(formData.price)
+                  ) {
+                    return (
+                      <p className="text-[11px] text-amber-700 mt-1">
+                        El precio anterior debe ser mayor al precio actual para mostrar el descuento.
+                      </p>
+                    );
+                  }
+                  return null;
+                })()}
               </div>
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="discount_enabled"
+                  checked={formData.discount_enabled}
+                  onChange={handleInputChange}
+                  className="rounded border-gray-300 text-inca-gold focus:ring-inca-gold"
+                />
+                <span className="text-xs font-medium text-gray-700">
+                  Activar promoción (mostrar descuento)
+                </span>
+              </label>
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">
                   Categoría <span className="text-red-500">*</span>

@@ -2,18 +2,20 @@
 
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { User, ShoppingBag, Heart, LogOut } from 'lucide-react'
+import { User, ShoppingBag, Heart, LogOut, Lock } from 'lucide-react'
 import { useAuthStore } from '@store/authStore'
+import { useAuthDrawerStore } from '@store/authDrawerStore'
 import { useRouter } from 'next/navigation'
 
 export default function CuentaLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const { logout, user } = useAuthStore()
+  const openAuthLogin = useAuthDrawerStore((s) => s.openLogin)
   const router = useRouter()
 
   const handleLogout = () => {
     logout()
-    router.push('/auth/login')
+    router.push('/')
   }
 
   const links = [
@@ -21,6 +23,37 @@ export default function CuentaLayout({ children }: { children: React.ReactNode }
     { href: '/cuenta/pedidos', label: 'Mis Pedidos', icon: ShoppingBag },
     { href: '/cuenta/favoritos', label: 'Favoritos', icon: Heart },
   ]
+
+  if (!user) {
+    return (
+      <div className="min-h-[70vh] bg-wool-cream py-16 px-4 flex items-center justify-center">
+        <div className="bg-white border border-warm-stone rounded-sm shadow-sm p-8 max-w-md w-full text-center space-y-4">
+          <div className="w-12 h-12 mx-auto rounded-full bg-wool-cream flex items-center justify-center text-inca-gold-dark">
+            <Lock className="w-5 h-5" aria-hidden="true" />
+          </div>
+          <h1 className="font-heading text-2xl text-andean-black">
+            Acceso a Mi Cuenta
+          </h1>
+          <p className="text-sm text-stone-600 leading-relaxed">
+            Inicia sesión para consultar tu perfil y el historial de tus pedidos
+            en Aramayus Art.
+          </p>
+          <button
+            type="button"
+            onClick={(e) =>
+              openAuthLogin({
+                triggerElement: e.currentTarget,
+                notice: 'Inicia sesión para acceder a tu cuenta.',
+              })
+            }
+            className="btn-dark w-full"
+          >
+            Iniciar sesión
+          </button>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-wool-cream pt-24 pb-16">

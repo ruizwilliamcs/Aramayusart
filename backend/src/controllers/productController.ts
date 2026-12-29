@@ -142,6 +142,7 @@ export async function createProduct(req: any, res: Response) {
       category,
       price,
       original_price,
+      discount_enabled,
       colors,
       sizes,
       stock,
@@ -176,7 +177,13 @@ export async function createProduct(req: any, res: Response) {
       description,
       category,
       price: Number(price),
-      original_price: original_price ? Number(original_price) : null,
+      original_price:
+        original_price !== undefined &&
+        original_price !== "" &&
+        Number(original_price) > 0
+          ? Number(original_price)
+          : null,
+      discount_enabled: discount_enabled === "true" || discount_enabled === true,
       colors: JSON.stringify(parsedColors),
       sizes: JSON.stringify(parsedSizes),
       stock: JSON.stringify(parsedStock),
@@ -203,6 +210,7 @@ export async function updateProduct(req: any, res: Response) {
       category,
       price,
       original_price,
+      discount_enabled,
       colors,
       sizes,
       stock,
@@ -246,7 +254,13 @@ export async function updateProduct(req: any, res: Response) {
         description,
         category,
         price: Number(price),
-        original_price: original_price ? Number(original_price) : null,
+        original_price:
+          original_price !== undefined &&
+          original_price !== "" &&
+          Number(original_price) > 0
+            ? Number(original_price)
+            : null,
+        discount_enabled: discount_enabled === "true" || discount_enabled === true,
         colors: JSON.stringify(safeJsonParse(colors, [])),
         sizes: JSON.stringify(safeJsonParse(sizes, [])),
         stock: JSON.stringify(safeJsonParse(stock, {})),

@@ -25,6 +25,7 @@ export function getStoredAuthToken(): string | null {
 export const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
   timeout: 60000,
+  withCredentials: true,
 });
 
 api.interceptors.request.use((config) => {
@@ -68,6 +69,13 @@ export const authApi = {
   login: (email: string, password: string) =>
     api.post("/auth/login", { email, password }),
   register: (data: object) => api.post("/auth/register", data),
+  googleAuth: (data: { credential?: string; code?: string; redirectUri?: string }) =>
+    api.post("/auth/google", data),
+  googleStatus: () => api.get("/auth/google/status"),
+  linkGoogle: (data: { credential?: string; code?: string; redirectUri?: string }) =>
+    api.post("/auth/google/link", data),
+  forgotPassword: (email: string) => api.post("/auth/forgot-password", { email }),
+  logout: () => api.post("/auth/logout"),
   me: () => api.get("/auth/me"),
 };
 

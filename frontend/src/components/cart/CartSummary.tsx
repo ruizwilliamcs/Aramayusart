@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ShieldCheck, Lock } from 'lucide-react'
 import { useCartStore } from '@store/cartStore'
 import { formatPrice } from '@/data/products'
+import { getProductPricing } from '@/lib/pricing'
 import toast from 'react-hot-toast'
 
 export function CartSummary() {
@@ -12,6 +13,12 @@ export function CartSummary() {
   const [couponInput, setCouponInput] = useState('')
   const shipping = 0 // Envío gratuito según política oficial de EE. UU., Canadá, Australia, Reino Unido y UE
   const total = Math.max(0, subtotal + shipping - discount)
+
+  // Ahorro informativo respecto a precios anteriores tachados (el subtotal ya usa únicamente el precio actual)
+  const promoSavings = items.reduce((sum, item) => {
+    const pricing = getProductPricing(item.product)
+    return sum + pricing.savingsAmount * item.quantity
+  }, 0)
 
   const handleCoupon = async () => {
     if (!couponInput.trim()) return
@@ -40,6 +47,13 @@ export function CartSummary() {
           *Envío gratuito en pedidos dentro de EE. UU., Canadá, Australia, Reino
           Unido y la UE.
         </p>
+
+        {promoSavings > 0 && (
+          <div className="flex justify-between text-xs text-coca-green font-medium">
+            <span>Ahorro incluido en ofertas</span>
+            <span>{formatPrice(promoSavings, 'USD')}</span>
+          </div>
+        )}
 
         {discount > 0 && (
           <div className="flex justify-between text-coca-green font-medium">

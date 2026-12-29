@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Header } from '@components/layout/Header'
 import { Sidebar } from '@components/layout/Sidebar'
 import { Footer } from '@components/layout/Footer'
+import { AuthDrawer } from '@components/auth/AuthDrawer'
 
 /**
  * Envuelve las rutas públicas con arquitectura semántica HTML5:
@@ -34,6 +35,7 @@ export function ConditionalShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       {showShell && <Footer />}
+      {showShell && <AuthDrawer />}
     </>
   )
 }

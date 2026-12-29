@@ -5,13 +5,16 @@ import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { useCartStore } from '@store/cartStore'
 import { useAuthStore } from '@store/authStore'
+import { useAuthDrawerStore } from '@store/authDrawerStore'
 import { formatPrice, getColorLabel } from '@/data/products'
-import { CreditCard, MapPin, Truck, ChevronRight, Loader2 } from 'lucide-react'
+import { getProductPricing } from '@/lib/pricing'
+import { CreditCard, MapPin, Truck, ChevronRight, Loader2, Lock } from 'lucide-react'
 
 export default function CheckoutPage() {
   const router = useRouter()
   const { items, subtotal, clearCart, discount, coupon } = useCartStore()
-  const { token, user, logout } = useAuthStore()
+  const { token, logout } = useAuthStore()
+  const openAuthLogin = useAuthDrawerStore((s) => s.openLogin)
 
   const [shippingAddress, setShippingAddress] = useState({
     address: '',
@@ -29,9 +32,11 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     if (!token) {
-      router.push('/auth/login?redirect=/checkout')
+      openAuthLogin({
+        notice: 'Inicia sesión o crea tu cuenta para completar tu compra sin abandonar el checkout.',
+      })
     }
-  }, [token, router])
+  }, [token, openAuthLogin])
 
   const shippingCost = 0
   const total = Math.max(0, subtotal + shippingCost - discount)
@@ -102,7 +107,9 @@ export default function CheckoutPage() {
         setError(errData.message || 'Error al procesar el pago')
         if (res.status === 401) {
           logout()
-          router.push('/auth/login?redirect=/checkout')
+          openAuthLogin({
+            notice: 'Tu sesión expiró. Inicia sesión nuevamente para finalizar tu pedido.',
+          })
         }
       }
     } catch (err) {
@@ -119,6 +126,37 @@ export default function CheckoutPage() {
         <div className="text-center">
           <p className="text-lg text-gray-500 mb-4">Tu carrito está vacío.</p>
           <button onClick={() => router.push('/catalogo')} className="text-inca-gold underline">Volver a la tienda</button>
+        </div>
+      </div>
+    )
+  }
+
+  if (!token) {
+    return (
+      <div className="min-h-[70vh] py-16 flex items-center justify-center bg-wool-cream px-4">
+        <div className="bg-white border border-warm-stone rounded-sm shadow-sm p-8 max-w-md w-full text-center space-y-4">
+          <div className="w-12 h-12 mx-auto rounded-full bg-wool-cream flex items-center justify-center text-inca-gold-dark">
+            <Lock className="w-5 h-5" aria-hidden="true" />
+          </div>
+          <h1 className="font-heading text-2xl text-andean-black">
+            Inicia sesión para finalizar tu compra
+          </h1>
+          <p className="text-sm text-stone-600 leading-relaxed">
+            Accede a tu cuenta desde el panel lateral para proteger tu pedido y
+            continuar exactamente donde estás.
+          </p>
+          <button
+            type="button"
+            onClick={(e) =>
+              openAuthLogin({
+                triggerElement: e.currentTarget,
+                notice: 'Inicia sesión o crea tu cuenta para completar tu compra.',
+              })
+            }
+            className="btn-dark w-full"
+          >
+            Iniciar sesión o crear cuenta
+          </button>
         </div>
       </div>
     )
@@ -269,7 +307,29 @@ export default function CheckoutPage() {
                       <p className="text-gray-500 text-xs mt-1">
                         Color: {getColorLabel(item.product, item.selectedColor)} | Talla: {item.selectedSize}
                       </p>
-                      <p className="font-medium text-inca-gold-dark mt-1">{formatPrice(item.product.price * item.quantity, item.product.currency)}</p>
+                      <div className="flex items-baseline gap-2 mt-1">
+                        {(() => {
+                          const pricing = getProductPricing(item.product)
+                          return (
+                            <>
+                              {pricing.hasDiscount && pricing.originalPrice !== null && (
+                                <span className="text-xs line-through text-stone-400 tabular-nums">
+                                  {formatPrice(
+                                    pricing.originalPrice * item.quantity,
+                                    item.product.currency,
+                                  )}
+                                </span>
+                              )}
+                              <span className="font-semibold text-andean-black tabular-nums">
+                                {formatPrice(
+                                  item.product.price * item.quantity,
+                                  item.product.currency,
+                                )}
+                              </span>
+                            </>
+                          )
+                        })()}
+                      </div>
                     </div>
                   </div>
                 ))}

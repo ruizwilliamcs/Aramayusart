@@ -4,6 +4,9 @@ export interface User {
   email: string
   phone?: string
   role: 'admin' | 'customer'
+  authProvider?: 'local' | 'google' | 'local+google'
+  emailVerified?: boolean
+  avatarUrl?: string
   addresses: Address[]
   createdAt: string
 }

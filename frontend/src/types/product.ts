@@ -18,6 +18,12 @@ export interface ReturnPolicySection {
   details: { label: string; text: string }[]
 }
 
+export interface ProductPricing {
+  currentPrice: number
+  originalPrice: number | null
+  discountEnabled: boolean
+}
+
 export interface Product {
   id: string
   slug?: string
@@ -31,7 +37,8 @@ export interface Product {
   category: string
   price: number
   currency?: 'USD' | 'PEN'
-  originalPrice?: number
+  originalPrice?: number | null
+  discountEnabled?: boolean
   images: string[]
   gallery?: ProductImage[]
   video360?: string

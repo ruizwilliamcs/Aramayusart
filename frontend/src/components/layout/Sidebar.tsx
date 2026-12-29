@@ -25,6 +25,7 @@ import {
   CATALOG_MATERIALS,
 } from '@/data/products'
 import { useAuthStore } from '@store/authStore'
+import { useAuthDrawerStore } from '@store/authDrawerStore'
 import { useWishlistStore } from '@store/wishlistStore'
 
 interface SidebarProps {
@@ -47,6 +48,7 @@ export function Sidebar({
   const router = useRouter()
   const closeBtnRef = useRef<HTMLButtonElement>(null)
   const { user, logout } = useAuthStore()
+  const openAuthLogin = useAuthDrawerStore((s) => s.openLogin)
   const wishlistCount = useWishlistStore((s) => s.ids.length)
 
   const navItems = [
@@ -353,13 +355,16 @@ export function Sidebar({
               </div>
             </div>
           ) : (
-            <Link
-              href="/auth/login"
-              onClick={onClose}
+            <button
+              type="button"
+              onClick={(e) => {
+                onClose()
+                openAuthLogin({ triggerElement: e.currentTarget })
+              }}
               className="btn-primary w-full text-center"
             >
               Iniciar sesión
-            </Link>
+            </button>
           )}
         </div>
       </aside>

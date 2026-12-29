@@ -89,6 +89,46 @@ async function seedDefaultCategories() {
   }
 }
 
+async function ensureUserColumns() {
+  const hasTable = await db.schema.hasTable("users");
+  if (!hasTable) return;
+
+  const columns = await db("users").columnInfo();
+
+  const addColumn = async (
+    columnName: string,
+    builder: (table: any) => void,
+  ) => {
+    if (!columns[columnName]) {
+      await db.schema.alterTable("users", (table) => builder(table));
+    }
+  };
+
+  await addColumn("google_id", (table) => table.string("google_id", 255));
+  await addColumn("auth_provider", (table) =>
+    table.string("auth_provider", 30).notNullable().defaultTo("local"),
+  );
+  await addColumn("email_verified", (table) =>
+    table.boolean("email_verified").notNullable().defaultTo(false),
+  );
+  await addColumn("avatar_url", (table) => table.text("avatar_url"));
+
+  // Permitir cuentas creadas exclusivamente mediante Google OAuth (sin password_hash local)
+  try {
+    await db.raw("ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL");
+  } catch {
+    // Ya es nullable o el motor no requiere alteración
+  }
+
+  try {
+    await db.raw(
+      "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_google_id_unique ON users(google_id) WHERE google_id IS NOT NULL",
+    );
+  } catch {
+    // Índice ya existente
+  }
+}
+
 async function ensureProductColumns() {
   const hasTable = await db.schema.hasTable("products");
   if (!hasTable) return;
@@ -105,6 +145,9 @@ async function ensureProductColumns() {
   };
 
   await addColumn("original_price", (table) => table.float("original_price"));
+  await addColumn("discount_enabled", (table) =>
+    table.boolean("discount_enabled").notNullable().defaultTo(false),
+  );
   await addColumn("images", (table) => table.text("images").defaultTo("[]"));
   await addColumn("colors", (table) => table.text("colors").defaultTo("[]"));
   await addColumn("sizes", (table) => table.text("sizes").defaultTo("[]"));
@@ -139,6 +182,7 @@ async function seedDefaultProducts() {
       category: "Chompas",
       price: 160,
       original_price: null,
+      discount_enabled: false,
       colors: JSON.stringify(["#D8C7B0", "#8B1A1A", "#B68652"]),
       sizes: JSON.stringify(["M", "L", "XL"]),
       stock: JSON.stringify({}),
@@ -166,6 +210,7 @@ async function seedDefaultProducts() {
       category: "Ruanas",
       price: 145,
       original_price: null,
+      discount_enabled: false,
       colors: JSON.stringify(["#1A0A00", "#8B1A1A"]),
       sizes: JSON.stringify(["Estándar"]),
       stock: JSON.stringify({}),
@@ -192,6 +237,7 @@ async function seedDefaultProducts() {
       category: "Ruanas",
       price: 160,
       original_price: null,
+      discount_enabled: false,
       colors: JSON.stringify(["#D4A017"]),
       sizes: JSON.stringify(["Estándar"]),
       stock: JSON.stringify({}),
@@ -218,6 +264,7 @@ async function seedDefaultProducts() {
       category: "Ruanas",
       price: 160,
       original_price: null,
+      discount_enabled: false,
       colors: JSON.stringify(["#B68652"]),
       sizes: JSON.stringify(["Estándar"]),
       stock: JSON.stringify({}),
@@ -243,6 +290,7 @@ async function seedDefaultProducts() {
       category: "Accesorios",
       price: 45,
       original_price: null,
+      discount_enabled: false,
       colors: JSON.stringify(["#3B8EA5", "#7B6251", "#C7A3AE", "#9EA3A8"]),
       sizes: JSON.stringify(["Estándar"]),
       stock: JSON.stringify({}),
@@ -275,12 +323,18 @@ export async function initDb() {
       t.string("id").primary();
       t.string("name").notNullable();
       t.string("email").unique().notNullable();
-      t.string("password_hash").notNullable();
+      t.string("password_hash").nullable();
       t.string("phone");
+      t.string("google_id", 255).unique();
+      t.string("auth_provider", 30).notNullable().defaultTo("local");
+      t.boolean("email_verified").notNullable().defaultTo(false);
+      t.text("avatar_url");
       t.string("role").notNullable().defaultTo("customer");
       t.timestamp("created_at").defaultTo(db.fn.now());
     });
   }
+
+  await ensureUserColumns();
 
   if (!(await exists("categories"))) {
     await db.schema.createTable("categories", (t) => {
@@ -300,6 +354,7 @@ export async function initDb() {
       t.string("category");
       t.float("price").notNullable();
       t.float("original_price");
+      t.boolean("discount_enabled").notNullable().defaultTo(false);
       t.text("colors").defaultTo("[]");
       t.text("sizes").defaultTo("[]");
       t.text("stock").defaultTo("{}");

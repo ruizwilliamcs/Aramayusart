@@ -15,9 +15,11 @@ import {
 } from 'lucide-react'
 import { useCartStore } from '@store/cartStore'
 import { useAuthStore } from '@store/authStore'
+import { useAuthDrawerStore } from '@store/authDrawerStore'
 import { useWishlistStore } from '@store/wishlistStore'
 import { ENABLE_VIRTUAL_TRY_ON } from '@/config/features'
-import { PRODUCTS, formatPrice } from '@/data/products'
+import { PRODUCTS } from '@/data/products'
+import { ProductPrice } from '@components/shared/ProductPrice'
 
 interface HeaderProps {
   onOpenSidebar?: () => void
@@ -29,6 +31,8 @@ export function Header({ onOpenSidebar }: HeaderProps) {
   const itemCount = useCartStore((s) => s.itemCount)
   const wishlistCount = useWishlistStore((s) => s.ids.length)
   const { user, logout } = useAuthStore()
+  const openAuthLogin = useAuthDrawerStore((s) => s.openLogin)
+  const authDrawerOpen = useAuthDrawerStore((s) => s.isOpen)
 
   const [mounted, setMounted] = useState(false)
   const [visible, setVisible] = useState(true)
@@ -150,7 +154,9 @@ export function Header({ onOpenSidebar }: HeaderProps) {
   const handleLogout = () => {
     logout()
     setUserMenuOpen(false)
-    router.push('/')
+    if (pathname.startsWith('/cuenta') || pathname.startsWith('/admin')) {
+      router.push('/')
+    }
   }
 
   return (
@@ -159,25 +165,25 @@ export function Header({ onOpenSidebar }: HeaderProps) {
         visible ? 'translate-y-0' : '-translate-y-full'
       } ${elevated ? 'shadow-xl shadow-black/25' : ''}`}
     >
-      <div className="container-aramayus h-[68px] flex items-center justify-between gap-3 sm:gap-5">
+      <div className="container-aramayus h-[68px] flex items-center justify-between gap-2 sm:gap-5">
         {/* Izquierda: botón Sidebar + Logo oficial */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 xs:gap-3 min-w-0">
           <button
             type="button"
             onClick={onOpenSidebar}
             aria-label="Abrir menú lateral y categorías"
-            className="w-10 h-10 -ml-2 flex items-center justify-center rounded-sm text-wool-cream/80 hover:text-inca-gold hover:bg-white/5 transition-colors"
+            className="w-9 xs:w-10 h-10 -ml-1.5 xs:-ml-2 flex items-center justify-center rounded-sm text-wool-cream/80 hover:text-inca-gold hover:bg-white/5 transition-colors shrink-0"
           >
             <Menu className="w-5 h-5" />
           </button>
 
           <Link
             href="/"
-            className="font-heading font-semibold text-xl sm:text-2xl text-inca-gold tracking-[0.04em] leading-none flex flex-col focus-visible:outline-inca-gold"
+            className="font-heading font-semibold text-base xs:text-xl sm:text-2xl text-inca-gold tracking-[0.03em] xs:tracking-[0.04em] leading-none flex flex-col focus-visible:outline-inca-gold shrink-0"
             aria-label="Aramayus Art — Ir al inicio"
           >
             <span>Aramayus</span>
-            <span className="text-wool-cream/90 text-[9px] tracking-[0.26em] font-sans font-light uppercase mt-1">
+            <span className="text-wool-cream/90 text-[8px] xs:text-[9px] tracking-[0.16em] xs:tracking-[0.26em] font-sans font-light uppercase mt-1">
               Art Textil Andino
             </span>
           </Link>
@@ -217,7 +223,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
         </nav>
 
         {/* Derecha: Buscador + Favoritos + Cuenta + Carrito */}
-        <div className="flex items-center gap-1.5 sm:gap-3">
+        <div className="flex items-center gap-0.5 xs:gap-1.5 sm:gap-3 shrink-0">
           {/* Buscador inline en desktop */}
           <div ref={searchContainerRef} className="relative hidden md:block">
             <form onSubmit={handleSearchSubmit} role="search" aria-label="Buscar prendas">
@@ -284,9 +290,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
                             <p className="text-sm font-medium text-andean-black truncate">
                               {product.name}
                             </p>
-                            <p className="text-xs font-semibold text-stone-700">
-                              {formatPrice(product.price, product.currency)}
-                            </p>
+                            <ProductPrice product={product} size="xs" showBadge />
                           </div>
                         </Link>
                       ))}
@@ -317,16 +321,16 @@ export function Header({ onOpenSidebar }: HeaderProps) {
             }}
             aria-label="Abrir buscador"
             aria-expanded={searchOpen}
-            className="md:hidden w-10 h-10 flex items-center justify-center rounded-sm text-wool-cream/80 hover:text-inca-gold transition-colors"
+            className="md:hidden w-8 xs:w-10 h-10 flex items-center justify-center rounded-sm text-wool-cream/80 hover:text-inca-gold transition-colors"
           >
             <Search className="w-5 h-5" />
           </button>
 
-          {/* Favoritos */}
+          {/* Favoritos (oculto <390px para evitar solapamiento con el logo; accesible desde el Sidebar) */}
           <Link
             href="/catalogo?favoritos=true"
             aria-label={`Favoritos${mounted && wishlistCount > 0 ? `, ${wishlistCount} guardados` : ''}`}
-            className="relative w-10 h-10 flex items-center justify-center rounded-sm text-wool-cream/80 hover:text-inca-gold transition-colors"
+            className="relative hidden xs:flex w-10 h-10 items-center justify-center rounded-sm text-wool-cream/80 hover:text-inca-gold transition-colors"
           >
             <Heart className="w-5 h-5" />
             {mounted && wishlistCount > 0 && (
@@ -340,12 +344,20 @@ export function Header({ onOpenSidebar }: HeaderProps) {
           <div className="relative">
             <button
               type="button"
-              onClick={() =>
-                user ? setUserMenuOpen((prev) => !prev) : router.push('/auth/login')
-              }
-              aria-label="Cuenta de usuario"
-              aria-expanded={userMenuOpen}
-              className="w-10 h-10 flex items-center justify-center rounded-sm text-wool-cream/80 hover:text-inca-gold transition-colors"
+              onClick={(e) => {
+                if (user) {
+                  setUserMenuOpen((prev) => !prev)
+                } else {
+                  setSearchFocused(false)
+                  setSearchOpen(false)
+                  openAuthLogin({ triggerElement: e.currentTarget })
+                }
+              }}
+              aria-label={user ? 'Menú de cuenta de usuario' : 'Iniciar sesión o crear cuenta'}
+              aria-expanded={user ? userMenuOpen : authDrawerOpen}
+              aria-haspopup="dialog"
+              data-testid="header-account-button"
+              className="w-8 xs:w-10 h-10 flex items-center justify-center rounded-sm text-wool-cream/80 hover:text-inca-gold transition-colors"
             >
               <User className="w-5 h-5" />
             </button>
@@ -402,7 +414,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
           <Link
             href="/carrito"
             aria-label={`Carrito de compras${mounted ? `, ${itemCount} artículos` : ''}`}
-            className="relative w-10 h-10 flex items-center justify-center rounded-sm text-wool-cream hover:text-inca-gold transition-colors"
+            className="relative w-8 xs:w-10 h-10 flex items-center justify-center rounded-sm text-wool-cream hover:text-inca-gold transition-colors"
           >
             <ShoppingBag className="w-5 h-5" />
             {mounted && itemCount > 0 && (
@@ -449,9 +461,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-semibold truncate">{p.name}</p>
-                      <p className="text-[11px] text-stone-500">
-                        {formatPrice(p.price, p.currency)}
-                      </p>
+                      <ProductPrice product={p} size="xs" showBadge />
                     </div>
                   </Link>
                 ))

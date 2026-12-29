@@ -5,6 +5,7 @@ import { Edit, Trash2, Search, Filter, Plus } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { productsApi } from "@/services/api";
 import { useProductsQuery } from "@/hooks/useCatalogQueries";
+import { ProductPrice } from "@/components/shared/ProductPrice";
 
 export default function ProductosPage() {
   const queryClient = useQueryClient();
@@ -138,7 +139,7 @@ export default function ProductosPage() {
                       {product.category}
                     </td>
                     <td className="px-6 py-4 font-medium">
-                      S/ {product.price.toFixed(2)}
+                      <ProductPrice product={product} size="sm" showBadge />
                     </td>
                     <td className="px-6 py-4">
                       {getTotalStock(product.stock) > 0 ? (

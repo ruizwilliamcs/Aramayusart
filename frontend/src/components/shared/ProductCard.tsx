@@ -6,9 +6,9 @@ import Image from 'next/image'
 import { Heart, Eye, ShoppingBag, Check } from 'lucide-react'
 import toast from 'react-hot-toast'
 import type { Product } from '@/types/product'
-import { formatPrice } from '@/data/products'
 import { useWishlistStore } from '@store/wishlistStore'
 import { useCartStore } from '@store/cartStore'
+import { ProductPrice } from '@components/shared/ProductPrice'
 
 interface ProductCardProps {
   product: Product
@@ -149,11 +149,9 @@ export function ProductCard({
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-warm-stone/70">
             <div>
-              <p className="price-text text-xl font-bold text-andean-black">
-                {formatPrice(product.price, product.currency)}
-              </p>
+              <ProductPrice product={product} size="md" showBadge showLabels />
               {product.availabilityText && (
-                <p className="text-[11px] text-coca-green font-medium">
+                <p className="text-[11px] text-coca-green font-medium mt-1">
                   {product.availabilityText}
                 </p>
               )}
@@ -225,20 +223,6 @@ export function ProductCard({
             />
           )}
         </Link>
-
-        {/* Etiqueta superior */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5 pointer-events-none">
-          {product.material === '100% Baby Alpaca' && (
-            <span className="bg-andean-black/85 backdrop-blur-sm text-wool-cream text-[10px] px-2.5 py-1 font-medium tracking-[0.12em] uppercase rounded-sm">
-              100% Baby Alpaca
-            </span>
-          )}
-          {product.tag && product.material !== '100% Baby Alpaca' && (
-            <span className="bg-coca-green/90 backdrop-blur-sm text-wool-cream text-[10px] px-2.5 py-1 font-medium tracking-[0.12em] uppercase rounded-sm">
-              {product.tag}
-            </span>
-          )}
-        </div>
 
         {/* Botón favoritos */}
         <button
@@ -319,19 +303,10 @@ export function ProductCard({
         </div>
 
         <div className="pt-3 border-t border-warm-stone/70 space-y-2.5">
-          <div className="flex items-baseline justify-between gap-2">
-            <div>
-              <span className="price-text text-lg font-bold text-andean-black">
-                {formatPrice(product.price, product.currency)}
-              </span>
-              {product.originalPrice && (
-                <span className="text-xs line-through text-stone-400 ml-1.5">
-                  {formatPrice(product.originalPrice, product.currency)}
-                </span>
-              )}
-            </div>
+          <div className="flex items-end justify-between gap-2">
+            <ProductPrice product={product} size="md" showBadge={false} />
             {product.availabilityText && (
-              <span className="text-[10px] font-medium text-coca-green">
+              <span className="text-[10px] font-medium text-coca-green shrink-0">
                 Disponible
               </span>
             )}

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Trash2, Plus, Minus, ShoppingBag } from 'lucide-react'
 import { useCartStore } from '@store/cartStore'
 import { formatPrice, getColorLabel } from '@/data/products'
+import { ProductPrice } from '@components/shared/ProductPrice'
 
 export function CartItems() {
   const { items, updateQuantity, removeItem } = useCartStore()
@@ -137,11 +138,12 @@ export function CartItems() {
               </div>
             </div>
 
-            <div className="col-span-2 sm:col-span-1 flex sm:block justify-between items-baseline sm:text-right pt-2 sm:pt-0 border-t sm:border-0 border-warm-stone/50">
-              <p className="text-xs text-stone-500">
-                {formatPrice(item.product.price, item.product.currency)} c/u
-              </p>
-              <p className="text-lg font-bold text-andean-black">
+            <div className="col-span-2 sm:col-span-1 flex sm:flex-col justify-between items-baseline sm:items-end pt-2 sm:pt-0 border-t sm:border-0 border-warm-stone/50">
+              <div className="inline-flex items-baseline gap-1 text-xs text-stone-500">
+                <ProductPrice product={item.product} size="xs" showBadge={false} />
+                <span>c/u</span>
+              </div>
+              <p className="price-text text-lg font-bold text-andean-black">
                 {formatPrice(
                   item.product.price * item.quantity,
                   item.product.currency,

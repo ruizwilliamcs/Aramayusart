@@ -61,11 +61,11 @@ export function Footer() {
   ]
 
   const socialItems = [
-    { icon: Instagram, label: 'Instagram de Aramayus Art', href: 'https://instagram.com' },
-    { icon: Facebook, label: 'Facebook de Aramayus Art', href: 'https://facebook.com' },
-    { icon: Mail, label: 'Correo electrónico hola@aramayusart.com', href: 'mailto:hola@aramayusart.com' },
-    { icon: Phone, label: 'Teléfono +51 984 000 000', href: 'tel:+51984000000' },
-    { icon: MessageCircle, label: 'WhatsApp de Aramayus Art', href: 'https://wa.me/51984000000' },
+    { icon: Instagram, label: 'Instagram de Aramayus Art', href: 'https://www.instagram.com/aramayusart_?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw==' },
+    { icon: Facebook, label: 'Facebook de Aramayus Art', href: 'https://www.facebook.com/amarayusart' },
+    { icon: Mail, label: 'Correo electrónico aramayuscus@gmail.com', href: 'mailto:aramayuscus@gmail.com' },
+    { icon: Phone, label: 'Teléfono +51 985 593 878', href: 'tel:+51985593878' },
+    { icon: MessageCircle, label: 'WhatsApp de Aramayus Art', href: 'https://wa.me/51985593878' },
   ]
 
   const toggle = (id: string) =>

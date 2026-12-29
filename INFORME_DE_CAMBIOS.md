@@ -64,6 +64,7 @@ Se realizó un rediseño integral preservando intacta la identidad visual de **A
 ## 4. Componentes creados y modificados
 
 ### Componentes y módulos creados
+
 - `frontend/src/config/features.ts` — Feature Flag centralizado `ENABLE_VIRTUAL_TRY_ON`.
 - `frontend/src/data/nosotros.ts` — Contenido oficial estructurado desde `informacionart.docx`.
 - `frontend/src/store/wishlistStore.ts` — Store persistente de favoritos (`aramayus-wishlist`).
@@ -85,6 +86,7 @@ Se realizó un rediseño integral preservando intacta la identidad visual de **A
 - `frontend/src/__tests__/flows/catalog.official.test.ts` — Suite Vitest de integridad del catálogo oficial, WebP, `Nosotros` y feature flag.
 
 ### Componentes y páginas modificados
+
 - `frontend/tailwind.config.ts` y `frontend/src/styles/globals.css`
 - `frontend/next.config.js`
 - `frontend/src/types/product.ts`
@@ -138,16 +140,16 @@ Tras validar con Sharp que las 35 imágenes WebP principales y sus 70 variantes 
 
 ## 8. Tamaño de imágenes antes y después de la optimización
 
-| Categoría | Cantidad (maestras) | Peso original | Peso WebP (maestras) | Ahorro |
-|---|---:|---:|---:|---:|
-| Chompa Mod Milano | 6 | 51.69 MB | 0.61 MB | -98.8% |
-| Ruana Mod Luna | 5 | 49.04 MB | 1.17 MB | -97.6% |
-| Ruana Mod Tocapu | 5 | 30.13 MB | 1.09 MB | -96.4% |
-| Ruana Mod Tocapu Tierra | 4 | 43.14 MB | 0.97 MB | -97.8% |
-| Gorra Doble Cara | 5 | 32.75 MB | 1.16 MB | -96.5% |
-| Marca / Institucional (`brand/` + `informacionart.docx`) | 9 | 19.51 MB | 1.71 MB | -91.2% |
-| Probador mockup (`avatars/`) | 1 | 1.65 MB | 0.07 MB | -96.0% |
-| **TOTAL MAESTRAS** | **35** | **227.93 MB** | **6.77 MB** | **-97.03%** |
+| Categoría                                                | Cantidad (maestras) | Peso original | Peso WebP (maestras) |      Ahorro |
+| -------------------------------------------------------- | ------------------: | ------------: | -------------------: | ----------: |
+| Chompa Mod Milano                                        |                   6 |      51.69 MB |              0.61 MB |      -98.8% |
+| Ruana Mod Luna                                           |                   5 |      49.04 MB |              1.17 MB |      -97.6% |
+| Ruana Mod Tocapu                                         |                   5 |      30.13 MB |              1.09 MB |      -96.4% |
+| Ruana Mod Tocapu Tierra                                  |                   4 |      43.14 MB |              0.97 MB |      -97.8% |
+| Gorra Doble Cara                                         |                   5 |      32.75 MB |              1.16 MB |      -96.5% |
+| Marca / Institucional (`brand/` + `informacionart.docx`) |                   9 |      19.51 MB |              1.71 MB |      -91.2% |
+| Probador mockup (`avatars/`)                             |                   1 |       1.65 MB |              0.07 MB |      -96.0% |
+| **TOTAL MAESTRAS**                                       |              **35** | **227.93 MB** |          **6.77 MB** | **-97.03%** |
 
 - Las 70 variantes responsivas (`-480w.webp` y `-960w.webp`) añaden únicamente **5.26 MB** en disco en total y permiten que cada dispositivo descargue únicamente la resolución que necesita.
 - Además, la limpieza de imágenes rasterizadas heredadas liberó **257.11 MB** totales del repositorio.
@@ -158,26 +160,26 @@ Tras validar con Sharp que las 35 imágenes WebP principales y sus 70 variantes 
 
 El catálogo visible en toda la web (Inicio, Catálogo, Buscador, Categorías, Productos Relacionados, Sitemap y Páginas Individuales) muestra **única y exclusivamente** estas cinco prendas:
 
-| # | Producto | Slug / URL | Código SKU | Categoría | Precio |
-|---|---|---|---|---|---:|
-| 1 | **Chompa Mod Milano** | `/producto/chompa-mod-milano` | `A648` | Chompas | US$ 160.00 |
-| 2 | **Ruana Mod Luna** | `/producto/ruana-mod-luna` | `A468` | Ruanas | US$ 145.00 |
-| 3 | **Ruana Mod Tocapu** | `/producto/ruana-mod-tocapu` | `A246` | Ruanas | US$ 160.00 |
-| 4 | **Ruana Mod Tocapu Tierra** | `/producto/ruana-mod-tocapu-tierra` | `A024` | Ruanas | US$ 160.00 |
-| 5 | **Gorra Doble Cara** | `/producto/gorra-doble-cara` | `A680` | Accesorios | US$ 45.00 |
+| #   | Producto                    | Slug / URL                          | Código SKU | Categoría  |     Precio |
+| --- | --------------------------- | ----------------------------------- | ---------- | ---------- | ---------: |
+| 1   | **Chompa Mod Milano**       | `/producto/chompa-mod-milano`       | `A648`     | Chompas    | US$ 160.00 |
+| 2   | **Ruana Mod Luna**          | `/producto/ruana-mod-luna`          | `A468`     | Ruanas     | US$ 145.00 |
+| 3   | **Ruana Mod Tocapu**        | `/producto/ruana-mod-tocapu`        | `A246`     | Ruanas     | US$ 160.00 |
+| 4   | **Ruana Mod Tocapu Tierra** | `/producto/ruana-mod-tocapu-tierra` | `A024`     | Ruanas     | US$ 160.00 |
+| 5   | **Gorra Doble Cara**        | `/producto/gorra-doble-cara`        | `A680`     | Accesorios |  US$ 45.00 |
 
 ---
 
 ## 10. Cantidad de fotografías asociadas a cada producto
 
-| Producto | Carpeta origen | Fotografías asociadas | Fotografía principal |
-|---|---|---:|---|
-| Chompa Mod Milano | `CHOMPA MOD MILANO` | **6** | `/images/products/chompa-mod-milano/01-principal.webp` |
-| Ruana Mod Luna | `E COM RUANA MEZCLA` | **5** | `/images/products/ruana-mod-luna/01-principal.webp` |
-| Ruana Mod Tocapu | `E COM RUANA TOCAPU` | **5** | `/images/products/ruana-mod-tocapu/01-principal.webp` |
-| Ruana Mod Tocapu Tierra | `E COM RUANA TOCAPU TIERRA` | **4** | `/images/products/ruana-mod-tocapu-tierra/01-principal.webp` |
-| Gorra Doble Cara | `GORRA DOBLE CARA COD A680` | **5** | `/images/products/gorra-doble-cara/01-principal.webp` |
-| **Total** | **5 carpetas** | **25 fotografías** | — |
+| Producto                | Carpeta origen              | Fotografías asociadas | Fotografía principal                                         |
+| ----------------------- | --------------------------- | --------------------: | ------------------------------------------------------------ |
+| Chompa Mod Milano       | `CHOMPA MOD MILANO`         |                 **6** | `/images/products/chompa-mod-milano/01-principal.webp`       |
+| Ruana Mod Luna          | `E COM RUANA MEZCLA`        |                 **5** | `/images/products/ruana-mod-luna/01-principal.webp`          |
+| Ruana Mod Tocapu        | `E COM RUANA TOCAPU`        |                 **5** | `/images/products/ruana-mod-tocapu/01-principal.webp`        |
+| Ruana Mod Tocapu Tierra | `E COM RUANA TOCAPU TIERRA` |                 **4** | `/images/products/ruana-mod-tocapu-tierra/01-principal.webp` |
+| Gorra Doble Cara        | `GORRA DOBLE CARA COD A680` |                 **5** | `/images/products/gorra-doble-cara/01-principal.webp`        |
+| **Total**               | **5 carpetas**              |    **25 fotografías** | —                                                            |
 
 ---
 
@@ -221,7 +223,7 @@ Cada documento `.docx` fue analizado directamente desde su XML interno (`word/do
 
 Se leyó íntegramente `informacionart.docx` (texto completo + 6 imágenes oficiales embebidas) y se integró en `frontend/src/data/nosotros.ts`, `frontend/src/app/nosotros/page.tsx`, `backend/src/data/settings.json` y `backend/src/controllers/settingsController.ts`:
 
-- **Nuestra historia y Quiénes somos**: se incorporó la narrativa oficial de la pareja de esposos artesanos cusqueños, la herencia familiar en tejido a mano y tintes naturales, los más de 20 años transformando fibra de alpaca en Cusco y el lema oficial *"ARAMAYUS: el arte de los Andes tejido en cada creación."* Se eliminó la biografía contradictoria anterior y las 4 imágenes rotas del equipo ficticio.
+- **Nuestra historia y Quiénes somos**: se incorporó la narrativa oficial de la pareja de esposos artesanos cusqueños, la herencia familiar en tejido a mano y tintes naturales, los más de 20 años transformando fibra de alpaca en Cusco y el lema oficial _"ARAMAYUS: el arte de los Andes tejido en cada creación."_ Se eliminó la biografía contradictoria anterior y las 4 imágenes rotas del equipo ficticio.
 - **Nuestra misión** y **Nuestra visión**: transcritas fielmente en tarjetas editoriales dedicadas.
 - **Nuestra filosofía ambiental**: nueva sección editorial acompañada por la fotografía oficial de glaciares altoandinos extraída del documento.
 - **Nuestros 5 valores fundamentales**: Respeto por la naturaleza, Compromiso con las comunidades, Identidad cultural, Arte y autenticidad, y Moda consciente.
@@ -242,7 +244,7 @@ El código fuente del Probador Virtual (`frontend/src/components/probador/*`, `f
    npm run build
    npm run start
    ```
-Al activarse, se restauran automáticamente los accesos en Header, Sidebar, Footer, página de inicio, páginas de productos, `sitemap.xml`, `robots.txt` y las rutas `/probador` y `/modelo-360`.
+   Al activarse, se restauran automáticamente los accesos en Header, Sidebar, Footer, página de inicio, páginas de productos, `sitemap.xml`, `robots.txt` y las rutas `/probador` y `/modelo-360`.
 
 ---
 
@@ -262,6 +264,7 @@ Al activarse, se restauran automáticamente los accesos en Header, Sidebar, Foot
 ## 15. Resultados reales de rendimiento
 
 ### Compilación de producción (`next build`)
+
 - **First Load JS compartido**: `87 kB`
 - `/` (Inicio): `3.65 kB` (`144 kB` First Load JS)
 - `/catalogo`: `5.1 kB` (`121 kB` First Load JS)
@@ -270,22 +273,23 @@ Al activarse, se restauran automáticamente los accesos en Header, Sidebar, Foot
 - `/probador`: `2.41 kB` (Three.js / React Three Fiber completamente excluidos del bundle público mientras está desactivado)
 
 ### Mediciones de laboratorio reales en Chrome Headless (CDP sobre `next start` local)
-*Nota: estas son mediciones de laboratorio en entorno local, no datos reales de campo (CrUX).*
 
-| Viewport | Ruta | FCP | Load | CLS | Imágenes Lazy | `srcset` WebP | Overflow X |
-|---|---|---:|---:|---:|---:|---|---:|
-| Mobile 375×812 | `/` | 160 ms | 213 ms | 0 | 15 | Sí | 0 px |
-| Mobile 375×812 | `/catalogo` | 52 ms | 50 ms | 0 | 8 | Sí | 0 px |
-| Mobile 375×812 | `/producto/chompa-mod-milano` | 72 ms | 67 ms | 0 | 14 | Sí | 0 px |
-| Mobile 375×812 | `/nosotros` | 72 ms | 71 ms | 0 | 5 | Sí | 0 px |
-| Tablet 768×1024 | `/catalogo` | 52 ms | 46 ms | 0 | 8 | Sí | 0 px |
-| Desktop 1440×900 | `/` | 112 ms | 99 ms | 0 | 15 | Sí | 0 px |
-| Desktop 1440×900 | `/catalogo` | 48 ms | 43 ms | 0 | 8 | Sí | 0 px |
-| Desktop 1440×900 | `/producto/chompa-mod-milano` | 64 ms | 54 ms | 0 | 14 | Sí | 0 px |
-| Ultrawide 2560×1080 | `/catalogo` | 60 ms | 52 ms | 0 | 8 | Sí | 0 px |
-| Super Ultrawide 3440×1440 | `/catalogo` | 48 ms | 42 ms | 0 | 8 | Sí | 0 px |
+_Nota: estas son mediciones de laboratorio en entorno local, no datos reales de campo (CrUX)._
 
-*Nota sobre Lighthouse CLI*: la herramienta CLI `lighthouse` no estaba instalada globalmente en la máquina local, por lo que las mediciones reales se ejecutaron directamente en **Google Chrome Headless mediante Chrome DevTools Protocol (CDP)** con Performance API (`FCP`, `load`, `CLS`, red y consola).
+| Viewport                  | Ruta                          |    FCP |   Load | CLS | Imágenes Lazy | `srcset` WebP | Overflow X |
+| ------------------------- | ----------------------------- | -----: | -----: | --: | ------------: | ------------- | ---------: |
+| Mobile 375×812            | `/`                           | 160 ms | 213 ms |   0 |            15 | Sí            |       0 px |
+| Mobile 375×812            | `/catalogo`                   |  52 ms |  50 ms |   0 |             8 | Sí            |       0 px |
+| Mobile 375×812            | `/producto/chompa-mod-milano` |  72 ms |  67 ms |   0 |            14 | Sí            |       0 px |
+| Mobile 375×812            | `/nosotros`                   |  72 ms |  71 ms |   0 |             5 | Sí            |       0 px |
+| Tablet 768×1024           | `/catalogo`                   |  52 ms |  46 ms |   0 |             8 | Sí            |       0 px |
+| Desktop 1440×900          | `/`                           | 112 ms |  99 ms |   0 |            15 | Sí            |       0 px |
+| Desktop 1440×900          | `/catalogo`                   |  48 ms |  43 ms |   0 |             8 | Sí            |       0 px |
+| Desktop 1440×900          | `/producto/chompa-mod-milano` |  64 ms |  54 ms |   0 |            14 | Sí            |       0 px |
+| Ultrawide 2560×1080       | `/catalogo`                   |  60 ms |  52 ms |   0 |             8 | Sí            |       0 px |
+| Super Ultrawide 3440×1440 | `/catalogo`                   |  48 ms |  42 ms |   0 |             8 | Sí            |       0 px |
+
+_Nota sobre Lighthouse CLI_: la herramienta CLI `lighthouse` no estaba instalada globalmente en la máquina local, por lo que las mediciones reales se ejecutaron directamente en **Google Chrome Headless mediante Chrome DevTools Protocol (CDP)** con Performance API (`FCP`, `load`, `CLS`, red y consola).
 
 ---
 
@@ -325,7 +329,7 @@ Respetando la prohibición de inventar información comercial o técnica, se reg
 
 - **Medidas exactas en centímetros por talla** (`M`, `L`, `XL` de `Chompa Mod Milano` y dimensiones exactas ancho × largo de las 3 ruanas y la gorra): no figuran en los `.docx`. La guía de tallas informa honestamente las tallas reales e invita a consultar medidas específicas por Contacto.
 - **Inventario numérico exacto (stock por talla/color)**: los documentos no indican cantidades exactas por variante (únicamente disponibilidad general y nota "otros colores bajo pedido" en `Ruana Mod Luna`).
-- **Tips de cuidado extendidos**: las 5 fichas mencionan *(Consulte tips de cuidado en elaboración)*; se incluyeron todas las indicaciones reales presentes y se dejó abierta la ampliación futura cuando la marca redacte dicha guía.
+- **Tips de cuidado extendidos**: las 5 fichas mencionan _(Consulte tips de cuidado en elaboración)_; se incluyeron todas las indicaciones reales presentes y se dejó abierta la ampliación futura cuando la marca redacte dicha guía.
 - **Definición de moneda local vs. internacional**: los documentos expresan los precios como `$/160.00`, `$/145.00` y `$/45.00` junto a envíos desde EE. UU. y coste de devolución de `10 $`, por lo que se estandarizaron como dólares estadounidenses (`US$`). Confirmar con el equipo comercial si desean mostrar equivalencia en soles (`S/`) en el futuro.
 - **Integración de pasarela de pagos real (Culqi / Stripe / MercadoPago)**: el proyecto conserva el flujo existente de carrito y checkout con `tarjeta_simulada` del backend original; queda pendiente conectar credenciales productivas cuando el comercio las proporcione.
 
@@ -334,9 +338,11 @@ Respetando la prohibición de inventar información comercial o técnica, se reg
 ## 19. Instrucciones para ejecutar el proyecto localmente
 
 ### Requisitos previos
+
 - Node.js 18 o superior (probado en Node.js v26.14.0) y npm.
 
 ### Frontend (Next.js 14)
+
 ```bash
 cd frontend
 npm install
@@ -346,20 +352,24 @@ npm run dev
 npm run build
 npm run start
 ```
+
 Abrir en el navegador: `http://localhost:3000`
 
 ### Pruebas automatizadas del frontend
+
 ```bash
 cd frontend
 npx vitest run
 ```
 
 ### Backend (opcional, para autenticación, pedidos y panel admin)
+
 ```bash
 cd backend
 npm install
 npm run dev
 ```
+
 Servicio API en `http://localhost:4000` (requiere variables de entorno en `.env` y PostgreSQL activo según `README.md`).
 
 ---
